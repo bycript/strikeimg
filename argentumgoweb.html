@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<!--
+ * Author: Argentum
+ * Platform: ArgentumGo Web & Licensing Portal
+ * Instagram: https://instagram.com
+ * Facebook: https://facebook.com
+ * Soporte: argentumsystem@outlook.com
+
+ * ArgentumGo Web — Preview autocontenida y 100% navegable.
+ * Contiene: Inicio (asesor + mockups), Rubros con sus 16 sub-páginas, Planes con calculadora
+ * ARS/USDT y checkout MercadoPago/Cryptomus, FAQ con buscador, Contacto, Mi Cuenta y Panel
+ * de Administración con edición en vivo (persistida en localStorage, simulando la base Neon).
+-->
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ArgentumGo — Sistema de Gestión ERP para Windows | Pago Único, sin abonos</title>
+<meta name="description" content="El sistema de gestión para Windows más rápido de Argentina. Facturación ARCA (ex AFIP), stock, sueldos y contabilidad. Pago único: sin abonos mensuales. Alternativa a Tango Gestión sin abono."/>
+<meta name="keywords" content="sistema de gestión para Windows Argentina, software facturación electrónica ARCA AFIP pago único, alternativa a Tango Gestión sin abono mensual"/>
+<meta name="author" content="Argentum"/>
+<meta name="geo.region" content="AR"/>
+<meta name="geo.placename" content="Buenos Aires, Argentina"/>
+<meta name="geo.position" content="-34.603722;-58.381592"/>
+<meta name="ICBM" content="-34.603722, -58.381592"/>
+<meta name="theme-color" content="#0057FF"/>
+<meta property="og:title" content="ArgentumGo — Sistema de Gestión ERP para Windows"/>
+<meta property="og:description" content="Pago único de por vida, sin abonos mensuales. Facturación ARCA con QR, stock, sueldos y más."/>
+<meta property="og:locale" content="es_AR"/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="https://i.ibb.co/351BBfrx/ARG-TABLET.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="https://i.ibb.co/MxxdWFB5/Argentum-Logo-Letter.png"/>
+<link rel="apple-touch-icon" href="https://i.ibb.co/MxxdWFB5/Argentum-Logo-Letter.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
+<script type="application/ld+json" id="ld"></script>
+<style>
+/*
+ * Author: Argentum
+ * Platform: ArgentumGo Web & Licensing Portal
+ * Instagram: https://instagram.com
+ * Facebook: https://facebook.com
+ * Soporte: argentumsystem@outlook.com
+ */
+
+:root {
+  --azul: #0057ff;
+  --azul-hover: #0044cc;
+  --azul-grad: linear-gradient(135deg, #0052ff 0%, #0077ff 100%);
+  --verde: #10b981;
+  --verde-hover: #0ea271;
+  --text: #0f172a;
+  --muted: #5b6b84;
+  --border: #e4e9f2;
+  --bg: #ffffff;
+  --bg-soft: #f4f7fb;
+  --radius: 14px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 2px 6px rgba(15, 23, 42, 0.06), 0 24px 60px rgba(0, 87, 255, 0.14);
+  --font-head: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.18; letter-spacing: -0.02em; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; }
+::selection { background: rgba(0, 87, 255, 0.18); }
+
+.container { width: min(1180px, 92vw); margin: 0 auto; }
+.section { padding: 84px 0; }
+.section-alt { background: var(--bg-soft); }
+
+.kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--azul);
+  background: rgba(0, 87, 255, 0.08); border: 1px solid rgba(0, 87, 255, 0.18);
+  padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+}
+.kicker.verde { color: #0b8a62; background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3); }
+
+.section-title { font-size: clamp(28px, 4vw, 42px); font-weight: 800; margin-bottom: 14px; }
+.section-sub { font-size: 17.5px; color: var(--muted); max-width: 720px; }
+.center { text-align: center; }
+.center .section-sub { margin: 0 auto; }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  font-family: var(--font-head); font-weight: 700; font-size: 15.5px;
+  padding: 12px 22px; border-radius: 11px; border: 1px solid transparent;
+  transition: all 0.18s ease; white-space: nowrap;
+}
+.btn-primary { background: var(--azul); color: #fff; }
+.btn-primary:hover { background: var(--azul-hover); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0, 87, 255, 0.28); }
+.btn-grad { background: var(--azul-grad); color: #fff; }
+.btn-grad:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 10px 26px rgba(0, 87, 255, 0.32); }
+.btn-success { background: var(--verde); color: #fff; }
+.btn-success:hover { background: var(--verde-hover); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28); }
+.btn-ghost { background: #fff; color: var(--text); border-color: var(--border); box-shadow: var(--shadow-sm); }
+.btn-ghost:hover { border-color: var(--azul); color: var(--azul); }
+.btn-white { background: #fff; color: var(--azul); }
+.btn-white:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18); }
+.btn-outline-white { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.4); backdrop-filter: blur(4px); }
+.btn-outline-white:hover { background: rgba(255,255,255,0.16); }
+.btn-lg { padding: 15px 28px; font-size: 16.5px; border-radius: 13px; }
+.btn-sm { padding: 8px 14px; font-size: 13.5px; border-radius: 9px; }
+.btn-danger { background: #fff; color: #dc2626; border-color: #fecaca; }
+.btn-danger:hover { background: #fef2f2; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.navbar-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 20px; }
+.nav-logo { display: flex; align-items: center; gap: 11px; font-family: var(--font-head); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+.nav-logo img { height: 40px; width: auto; object-fit: contain; }
+.nav-logo .logo-fallback { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 11px; background: var(--azul-grad); color: #fff; font-size: 20px; font-weight: 800; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-item { position: relative; }
+.nav-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 15px; font-weight: 600; color: #33415560;
+  color: #334155; padding: 9px 13px; border-radius: 9px; transition: all 0.15s;
+}
+.nav-link:hover, .nav-link.active { color: var(--azul); background: rgba(0, 87, 255, 0.06); }
+.nav-caret { width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); }
+.mega {
+  position: absolute; top: calc(100% + 8px); left: -60px; width: 560px;
+  background: #fff; border: 1px solid var(--border); border-radius: 16px;
+  box-shadow: var(--shadow-lg); padding: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: all 0.18s ease;
+}
+.nav-item:hover .mega, .mega.open { opacity: 1; visibility: visible; transform: translateY(0); }
+.mega a { display: flex; align-items: center; gap: 11px; padding: 9px 12px; border-radius: 10px; font-size: 14.5px; font-weight: 600; color: #1e293b; }
+.mega a:hover { background: var(--bg-soft); color: var(--azul); }
+.mega .mi { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9px; background: rgba(0, 87, 255, 0.08); color: var(--azul); flex-shrink: 0; }
+.mega-more { grid-column: 1 / -1; text-align: center; padding: 8px 0 2px; border-top: 1px dashed var(--border); margin-top: 6px; }
+.mega-more a { color: var(--azul); font-weight: 700; justify-content: center; }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-burger { display: none; background: none; border: none; width: 42px; height: 42px; border-radius: 10px; }
+.nav-burger:hover { background: var(--bg-soft); }
+.nav-burger span { display: block; width: 20px; height: 2px; background: var(--text); margin: 4px auto; border-radius: 2px; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; color: #fff; overflow: hidden;
+  background: var(--azul-grad); padding: 96px 0 110px;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; opacity: 0.5;
+  background-image: radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+.hero::after {
+  content: ""; position: absolute; right: -220px; top: -220px; width: 640px; height: 640px;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 62%); border-radius: 50%;
+}
+.hero-inner { position: relative; z-index: 2; max-width: 780px; }
+.hero h1 { font-size: clamp(34px, 5.4vw, 58px); font-weight: 800; margin: 20px 0 18px; }
+.hero h1 .hl { background: rgba(255,255,255,0.14); padding: 0 10px; border-radius: 10px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hero p.lead { font-size: 19px; color: rgba(255,255,255,0.92); max-width: 640px; margin-bottom: 30px; }
+.hero .badge-white { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; backdrop-filter: blur(4px); }
+.hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+.hero-stats { position: relative; z-index: 2; display: flex; gap: 40px; flex-wrap: wrap; margin-top: 56px; }
+.hero-stat b { font-family: var(--font-head); font-size: 30px; font-weight: 800; display: block; }
+.hero-stat span { font-size: 13.5px; color: rgba(255,255,255,0.85); }
+
+/* ---------- Cards y grids ---------- */
+.grid { display: grid; gap: 22px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.card {
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 26px; box-shadow: var(--shadow-sm); transition: all 0.2s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #d3dcee; }
+.card h3 { font-size: 18.5px; margin: 14px 0 8px; }
+.card p { color: var(--muted); font-size: 15px; }
+.icon-tile {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; border-radius: 12px; background: rgba(0, 87, 255, 0.09);
+  color: var(--azul);
+}
+.icon-tile.verde { background: rgba(16, 185, 129, 0.1); color: var(--verde); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600;
+  padding: 5px 11px; border-radius: 999px; background: var(--bg-soft);
+  border: 1px solid var(--border); color: #475569;
+}
+.chip.on { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.35); color: #0b8a62; }
+.chip.off { background: #fff; opacity: 0.65; }
+.chip.azul { background: rgba(0, 87, 255, 0.08); border-color: rgba(0, 87, 255, 0.25); color: var(--azul); }
+
+/* ---------- Mockups del software ---------- */
+.app-window {
+  background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+  box-shadow: var(--shadow-lg); font-size: 12px;
+}
+.app-bar { display: flex; align-items: center; gap: 8px; background: #0f172a; color: #cbd5e1; padding: 10px 14px; font-size: 11.5px; font-weight: 600; }
+.app-bar .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.app-bar .r { background: #f87171; } .app-bar .y { background: #fbbf24; } .app-bar .g { background: #34d399; }
+.app-bar .title { margin-left: 8px; }
+.app-body { padding: 16px; }
+.app-row { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; }
+.app-row:nth-child(odd) { background: var(--bg-soft); }
+.app-row .grow { flex: 1; }
+.app-row b { font-family: var(--font-mono); font-weight: 600; }
+.app-tag { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.app-tag.ok { background: rgba(16,185,129,0.12); color: #0b8a62; }
+.app-tag.warn { background: rgba(245,158,11,0.14); color: #b45309; }
+.app-kpi { display: flex; gap: 10px; margin-bottom: 12px; }
+.app-kpi > div { flex: 1; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.app-kpi b { display: block; font-family: var(--font-mono); font-size: 15px; }
+.app-kpi span { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.app-bars { display: flex; align-items: flex-end; gap: 6px; height: 90px; padding: 10px 6px 0; }
+.app-bars i { flex: 1; background: var(--azul-grad); border-radius: 4px 4px 0 0; opacity: 0.85; }
+.app-factura { border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.app-factura .head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px dashed var(--border); padding-bottom: 10px; margin-bottom: 10px; }
+.app-qr { width: 64px; height: 64px; border-radius: 6px; flex-shrink: 0; }
+.app-line { display: flex; justify-content: space-between; padding: 4px 0; font-size: 11.5px; }
+.app-total { border-top: 1px dashed var(--border); margin-top: 8px; padding-top: 8px; display: flex; justify-content: space-between; font-weight: 700; font-family: var(--font-mono); }
+
+/* ---------- Asesor ---------- */
+.advisor-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+.advisor-img {
+  width: 100%; max-width: 460px; mix-blend-mode: multiply;
+  filter: contrast(1.04) saturate(1.05); border-radius: 20px;
+}
+.advisor-badge {
+  position: absolute; bottom: 18px; left: 0; right: 0; margin: 0 auto; width: fit-content;
+  background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-md);
+  border-radius: 12px; padding: 10px 18px; font-size: 13.5px; font-weight: 700;
+  display: flex; align-items: center; gap: 9px;
+}
+.advisor-badge .live { width: 9px; height: 9px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 0 4px rgba(16,185,129,0.18); }
+
+/* ---------- Planes ---------- */
+.plans-banner {
+  background: var(--azul-grad); color: #fff; border-radius: 18px; padding: 26px 30px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  box-shadow: var(--shadow-lg); margin-bottom: 44px;
+}
+.plans-banner b { font-family: var(--font-head); font-size: 19px; letter-spacing: 0.01em; }
+.plans-banner .sep { opacity: 0.5; }
+.plans-banner .pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+.plan-card { position: relative; display: flex; flex-direction: column; }
+.plan-card.popular { border-color: var(--azul); box-shadow: 0 0 0 1px var(--azul), var(--shadow-md); }
+.plan-tag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--azul); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 14px; border-radius: 999px; white-space: nowrap; }
+.plan-name { font-family: var(--font-head); font-size: 20px; font-weight: 800; }
+.plan-pcs { color: var(--azul); font-weight: 700; font-size: 14px; margin-top: 2px; }
+.plan-price { font-family: var(--font-mono); font-size: 34px; font-weight: 700; margin: 16px 0 2px; letter-spacing: -0.02em; }
+.plan-price small { font-size: 14px; color: var(--muted); font-family: var(--font-body); font-weight: 500; }
+.plan-note { font-size: 12.5px; color: var(--verde); font-weight: 700; margin-bottom: 14px; }
+.plan-feats { list-style: none; margin: 0 0 20px; flex: 1; }
+.plan-feats li { display: flex; gap: 9px; font-size: 14.5px; color: #334155; padding: 5px 0; }
+.plan-feats li svg { flex-shrink: 0; margin-top: 4px; color: var(--verde); }
+.seat-toggle { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; box-shadow: var(--shadow-sm); flex-wrap: wrap; justify-content: center; }
+.seat-btn { border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 9px 16px; font-weight: 700; font-size: 14px; color: #475569; transition: all 0.15s; font-family: var(--font-head); }
+.seat-btn:hover { border-color: var(--azul); color: var(--azul); }
+.seat-btn.active { background: var(--azul); border-color: var(--azul); color: #fff; box-shadow: 0 6px 16px rgba(0,87,255,0.25); }
+
+.table-comp { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+.table-comp th, .table-comp td { padding: 14px 18px; text-align: left; font-size: 14.5px; border-bottom: 1px solid var(--border); }
+.table-comp thead th { background: var(--bg-soft); font-family: var(--font-head); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; }
+.table-comp td.pos { font-weight: 700; color: var(--azul); font-family: var(--font-mono); }
+.table-comp tr:last-child td { border-bottom: none; }
+.table-comp tbody tr:hover { background: #f8faff; }
+
+/* ---------- Integraciones ---------- */
+.integrations { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px; }
+.int-card { background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 16px 10px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; transition: all 0.2s; }
+.int-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.int-card .mark { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; }
+.int-card .mark img, .int-card .mark svg { width: 32px; height: 32px; }
+.int-card b { font-size: 12.5px; font-weight: 700; color: #1e293b; line-height: 1.25; }
+.int-fallback { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9px; color: #fff; font-family: var(--font-head); font-weight: 800; font-size: 13px; }
+
+/* ---------- Rubros ---------- */
+.rubro-card { overflow: hidden; padding: 0; display: flex; flex-direction: column; }
+.rubro-media { position: relative; height: 170px; overflow: hidden; }
+.rubro-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+.rubro-card:hover .rubro-media img { transform: scale(1.05); }
+.rubro-media-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #fff; }
+.rubro-media .count { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.94); border-radius: 999px; font-size: 11.5px; font-weight: 700; padding: 4px 10px; color: var(--azul); }
+.rubro-body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
+.rubro-body h3 { margin: 0 0 6px; font-size: 17.5px; }
+.rubro-body p { color: var(--muted); font-size: 14px; flex: 1; }
+.rubro-body .link { color: var(--azul); font-weight: 700; font-size: 14px; margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; }
+.rubro-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; }
+.rubro-hero-img { border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--border); }
+.rubro-hero-img img { width: 100%; height: 320px; object-fit: cover; }
+.check-list { list-style: none; margin: 18px 0 0; }
+.check-list li { display: flex; gap: 10px; padding: 7px 0; font-size: 15.5px; color: #1e293b; }
+.check-list li svg { flex-shrink: 0; margin-top: 5px; color: var(--verde); }
+
+/* ---------- FAQ ---------- */
+.faq-search { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 4px 6px 4px 18px; box-shadow: var(--shadow-sm); max-width: 620px; margin: 26px auto 0; }
+.faq-search input { flex: 1; border: none; outline: none; font-size: 16px; padding: 12px 0; background: transparent; font-family: var(--font-body); }
+.faq-cat { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 20px 0 36px; }
+.faq-item { background: #fff; border: 1px solid var(--border); border-radius: 13px; margin-bottom: 12px; overflow: hidden; transition: box-shadow 0.2s; }
+.faq-item.open { box-shadow: var(--shadow-md); border-color: #c9d8f7; }
+.faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 14px; background: none; border: none; text-align: left; padding: 18px 22px; font-family: var(--font-head); font-weight: 700; font-size: 16px; color: var(--text); }
+.faq-q .chev { transition: transform 0.2s; flex-shrink: 0; color: var(--azul); }
+.faq-item.open .faq-q .chev { transform: rotate(180deg); }
+.faq-a { padding: 0 22px 20px; color: var(--muted); font-size: 15px; }
+.faq-cat-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--azul); background: rgba(0,87,255,0.08); border-radius: 999px; padding: 3px 10px; margin-right: 10px; vertical-align: middle; }
+
+/* ---------- Formularios ---------- */
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; color: #1e293b; font-family: var(--font-head); }
+.input, .select, .textarea {
+  width: 100%; border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px;
+  font-size: 15px; font-family: var(--font-body); color: var(--text); background: #fff;
+  outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus, .select:focus, .textarea:focus { border-color: var(--azul); box-shadow: 0 0 0 3px rgba(0, 87, 255, 0.13); }
+.textarea { min-height: 130px; resize: vertical; }
+.form-card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 30px; box-shadow: var(--shadow-md); }
+.form-ok { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.35); color: #0b8a62; border-radius: 12px; padding: 14px 16px; font-size: 14.5px; font-weight: 600; margin-bottom: 14px; }
+.form-err { background: rgba(220,38,38,0.06); border: 1px solid #fecaca; color: #b91c1c; border-radius: 12px; padding: 14px 16px; font-size: 14.5px; font-weight: 600; margin-bottom: 14px; }
+
+/* ---------- Checkout / modal ---------- */
+.modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(3px); z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.modal { background: #fff; border-radius: 18px; width: min(560px, 100%); max-height: 92vh; overflow: auto; box-shadow: var(--shadow-lg); animation: pop 0.2s ease; }
+@keyframes pop { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-head { display: flex; justify-content: space-between; align-items: center; padding: 20px 26px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: #fff; z-index: 2; }
+.modal-head h3 { font-size: 19px; }
+.modal-x { background: none; border: none; font-size: 22px; color: #64748b; width: 34px; height: 34px; border-radius: 9px; }
+.modal-x:hover { background: var(--bg-soft); }
+.modal-body { padding: 24px 26px 28px; }
+.pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 18px; }
+.pay-method { border: 1.5px solid var(--border); border-radius: 13px; padding: 16px; text-align: center; cursor: pointer; transition: all 0.15s; background: #fff; }
+.pay-method:hover { border-color: var(--azul); }
+.pay-method.active { border-color: var(--azul); background: rgba(0,87,255,0.05); box-shadow: 0 0 0 1px var(--azul); }
+.pay-method b { display: block; font-family: var(--font-head); font-size: 15px; margin: 8px 0 3px; }
+.pay-method span { font-size: 12.5px; color: var(--muted); }
+.pay-amount { background: var(--bg-soft); border: 1px dashed #c4d2ea; border-radius: 12px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 8px; }
+.pay-amount b { font-family: var(--font-mono); font-size: 19px; }
+.license-key { font-family: var(--font-mono); background: #0f172a; color: #34d399; padding: 14px 18px; border-radius: 12px; font-size: 18px; letter-spacing: 0.06em; text-align: center; font-weight: 700; }
+
+/* ---------- Footer ---------- */
+.footer { background: #0b1220; color: #94a3b8; padding: 64px 0 30px; font-size: 14.5px; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 44px; }
+.footer h4 { color: #fff; font-size: 14px; margin-bottom: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
+.footer a { display: block; padding: 5px 0; color: #94a3b8; transition: color 0.15s; }
+.footer a:hover { color: #fff; }
+.footer .brand-line { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.footer .brand-line img { height: 38px; }
+.footer-bottom { border-top: 1px solid rgba(148,163,184,0.18); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #64748b; }
+
+/* ---------- Flotante ---------- */
+.float-cta {
+  position: fixed; bottom: 26px; right: 26px; z-index: 70;
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--verde); color: #fff; font-weight: 700; font-family: var(--font-head);
+  padding: 14px 20px; border-radius: 999px; box-shadow: 0 12px 30px rgba(16, 185, 129, 0.4);
+  transition: all 0.2s; font-size: 15px;
+}
+.float-cta:hover { transform: translateY(-2px) scale(1.02); }
+
+/* ---------- Mi cuenta / Admin ---------- */
+.auth-wrap { max-width: 440px; margin: 60px auto; }
+.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 26px; flex-wrap: wrap; }
+.tab { background: none; border: none; padding: 11px 16px; font-family: var(--font-head); font-weight: 700; font-size: 14.5px; color: #64748b; border-bottom: 2.5px solid transparent; margin-bottom: -1px; border-radius: 8px 8px 0 0; }
+.tab:hover { color: var(--azul); background: var(--bg-soft); }
+.tab.active { color: var(--azul); border-bottom-color: var(--azul); }
+.dash-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 30px; }
+.stat-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow-sm); }
+.stat-card b { font-family: var(--font-mono); font-size: 26px; display: block; letter-spacing: -0.02em; }
+.stat-card span { font-size: 12.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.stat-card .delta { font-size: 12px; color: var(--verde); font-weight: 700; margin-top: 4px; display: block; }
+.data-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm); font-size: 14px; }
+.data-table th { background: var(--bg-soft); text-align: left; padding: 12px 16px; font-family: var(--font-head); font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; color: #475569; }
+.data-table td { padding: 12px 16px; border-top: 1px solid var(--border); vertical-align: middle; }
+.data-table tr:hover td { background: #f8faff; }
+.mono { font-family: var(--font-mono); }
+.status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; }
+.status-pill.active { background: rgba(16,185,129,0.1); color: #0b8a62; }
+.status-pill.suspended { background: rgba(245,158,11,0.12); color: #b45309; }
+.status-pill.revoked { background: rgba(220,38,38,0.08); color: #b91c1c; }
+.bar-chart { display: flex; align-items: flex-end; gap: 14px; height: 180px; padding: 10px 4px 0; }
+.bar-chart .bar { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+.bar-chart .bar i { width: 100%; background: var(--azul-grad); border-radius: 6px 6px 0 0; }
+.bar-chart .bar span { font-size: 11px; color: var(--muted); font-weight: 600; text-align: center; }
+.bar-chart .bar b { font-family: var(--font-mono); font-size: 12px; }
+
+/* ---------- Varios ---------- */
+.page-head { padding: 64px 0 20px; }
+.page-head h1 { font-size: clamp(30px, 4.5vw, 46px); font-weight: 800; margin-bottom: 12px; }
+.page-head p { color: var(--muted); font-size: 17px; max-width: 760px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.cta-green {
+  background: linear-gradient(135deg, #10b981 0%, #0d9f6e 100%); color: #fff;
+  border-radius: 20px; padding: 44px 46px; display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 22px; box-shadow: 0 24px 60px rgba(16, 185, 129, 0.3);
+}
+.cta-green h3 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; margin-bottom: 8px; }
+.cta-green p { color: rgba(255,255,255,0.92); max-width: 560px; }
+.legal-content { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 44px; box-shadow: var(--shadow-sm); }
+.legal-content h2 { font-size: 22px; margin: 28px 0 10px; }
+.legal-content h3 { font-size: 17px; margin: 20px 0 8px; }
+.legal-content p, .legal-content li { color: #334155; font-size: 15.5px; margin-bottom: 10px; }
+.legal-content ul { padding-left: 22px; }
+.legal-content .updated { color: var(--muted); font-size: 13.5px; font-style: italic; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+.step { position: relative; padding-top: 8px; }
+.step .num { width: 40px; height: 40px; border-radius: 12px; background: var(--azul); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-weight: 800; font-size: 17px; margin-bottom: 12px; }
+.breadcrumb { display: flex; gap: 8px; align-items: center; font-size: 13.5px; color: var(--muted); margin-bottom: 14px; flex-wrap: wrap; }
+.breadcrumb a:hover { color: var(--azul); }
+.breadcrumb .sep { opacity: 0.5; }
+.notice { background: rgba(0,87,255,0.05); border: 1px solid rgba(0,87,255,0.16); border-radius: 12px; padding: 14px 18px; font-size: 14px; color: #1e293b; }
+.skeleton-note { font-size: 13px; color: var(--muted); font-style: italic; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1020px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .dash-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .nav-burger { display: block; }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile { display: none; position: absolute; top: 68px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); flex-direction: column; padding: 14px; box-shadow: var(--shadow-lg); gap: 4px; max-height: 70vh; overflow: auto; }
+  .nav-mobile a, .nav-mobile .mgroup { padding: 11px 14px; border-radius: 10px; font-weight: 700; font-size: 15px; color: #1e293b; }
+  .nav-mobile a:hover, .nav-mobile .mgroup:hover { background: var(--bg-soft); color: var(--azul); }
+  .nav-mobile .msub { display: block; padding: 6px 14px 6px 30px; font-size: 14px; font-weight: 600; color: #475569; }
+}
+@media (min-width: 1021px) {
+  .nav-mobile { display: none !important; }
+}
+@media (max-width: 860px) {
+  .grid-3, .grid-2, .split, .rubro-hero { grid-template-columns: 1fr; }
+  .section { padding: 60px 0; }
+  .hero { padding: 70px 0 84px; }
+  .hero-stats { gap: 26px; }
+  .pay-methods { grid-template-columns: 1fr; }
+  .legal-content { padding: 28px 22px; }
+  .steps { grid-template-columns: 1fr; }
+  .dash-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .float-cta { padding: 13px 17px; font-size: 14px; bottom: 18px; right: 18px; }
+}
+@media (max-width: 560px) {
+  .grid-4, .dash-grid { grid-template-columns: 1fr; }
+  .navbar-inner { height: 62px; }
+  .nav-actions .btn span.hidemob { display: none; }
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.__ARG_DATA__ = {"site":{"name":"ArgentumGo","url":"https://www.argentumgo.com.ar","email":"argentumsystem@outlook.com","logoLetter":"https://i.ibb.co/MxxdWFB5/Argentum-Logo-Letter.png","logoNavbar":"https://i.ibb.co/8DBN6B1W/Argentum-Logo3.png","advisorImg":"https://i.ibb.co/351BBfrx/ARG-TABLET.jpg","instagram":"https://instagram.com/argentumecosystem","facebook":"https://facebook.com/argentumecosystem"},"rubros":[{"slug":"general","name":"Sistema General (Multi-rubro)","short":"La base completa de ArgentumGo para cualquier negocio: ventas, stock, cobranzas y reportes sin límite de rubro.","icon":"cpu","photo":"https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1200&q=70","grad":["#0052ff","#0077ff"],"intro":["ArgentumGo nace como un ERP general pensado para adaptarse a cualquier operatoria comercial de Argentina. La plantilla General trae preconfigurados los tipos de comprobantes ARCA, la lista de IVA vigente, las percepciones más usadas y un árbol de artículos flexible con categorías, marcas y atributos libres.","Es el punto de partida ideal si tu negocio combina varios formatos: mostrador, venta por mayor, tienda online y pedidos por WhatsApp, todo dentro del mismo sistema y con una sola base de datos local."],"bullets":["Caja rápida con atajos de teclado: facturás un ticket en menos de 5 segundos.","Facturación electrónica ARCA (ex AFIP) con QR y modo offline sincronizable.","Stock con mínimos, máximos y alertas de reposición por proveedor.","Cuentas corrientes de clientes con límite de crédito y estados de cuenta automáticos por email o WhatsApp.","Reportes de margen por artículo, vendedor y período con export a Excel.","Multiusuario con permisos por módulo y registro de auditoría de cada movimiento."],"template":["Árbol de artículos genérico con categoría + marca","Puntos de venta ARCA 1 al 8 preconfigurados","Listas de precio ilimitadas con % de aumento masivo","Estados de cuenta en PDF y envío automático","Dashboard de ventas diarias por vendedor"]},{"slug":"heladerias","name":"Heladerías y Cafeterías","short":"Peso por kilo, gustos mixtos, promos por balda y delivery: la operatoria dulce resuelta de punta a punta.","icon":"coffee","photo":"https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=1200","grad":["#f59e0b","#f97316"],"intro":["Las heladerías y cafeterías tienen una operatoria muy particular: se vende por peso, por unidad, por media kilo, con gustos mixtos y combos. ArgentumGo trae una plantilla que maneja kilos fraccionados, tamaños (cucurucho, pote, balda) y recetas internas para descontar materia prima del stock en cada venta.","Además, el módulo de delivery y PedidosYa ordena los pedidos por zona y horario, y la app móvil permite tomar comandas en mesas sin papeles."],"bullets":["Venta por peso con balanza conectada y cálculo automático de precio.","Mixtos de hasta 4 gustos sin cargar el artículo dos veces.","Recetas y descuento automático de insumos (leche, crema, chocolate).","Turnos de caja con cierre por vendedor y arqueo de monedas.","Integración con PedidosYa y entregas por cadete con comprobante.","Control de vencimiento por lote para potes y bases."],"template":["Catálogo de gustos y tamaños preconfigurado","Carta digital con QR para mesas","Plantilla de combos y promociones 2x1","Reporte de sabores más vendidos por semana","Checklist de producción diaria (litros por gusto)"]},{"slug":"restaurantes","name":"Restaurantes, Bares y Parrillas","short":"Comandas por mesa, comisiones de mozos, insumos de cocina y facturación ARCA en un solo flujo.","icon":"utensils","photo":"https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=1200","grad":["#ef4444","#f97316"],"intro":["En un restaurante el ritmo manda: ArgentumGo toma comandas por mesa o sector, las envía a cocina por pantalla o impresora, y al cerrar la mesa emite la factura electrónica sin salir del sistema. Cada consumo descuenta insumos de la receta (porción de carne, guarnición, bebida) para que la kitchen sepa exactamente qué compró y qué se perdió.","Los cierres de turno por mozo con comisiones automáticas y el reporte de platos más vendidos terminan de cerrar el círculo de gestión."],"bullets":["Mapa de mesas con estados (abierta, cuenta pedida, pagada) en tiempo real.","Comandas a cocina/impresora por rubro de plato.","Cierres por mozo con % de comisión y propinas.","Recetario con merma teórica vs. real para detectar pérdidas.","Facturación B y ticket no válido como factura según el cliente.","Happy hour y precios por franja horaria automáticos."],"template":["Carta completa con subrubros (entrada, principal, bebida)","Mapa de salon editable por sector","Plantilla de comisión por mozo","Reporte de rotación de mesas","Integración PedidosYa y WhatsApp de reservas"]},{"slug":"pet-shops","name":"Pet Shops y Veterinarias","short":"Stock con lote y vencimiento, historial clínico por mascota y recordatorios de vacunas por WhatsApp.","icon":"paw","photo":"https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1200&q=70","grad":["#10b981","#14b8a6"],"intro":["Pet shops y veterinarias venden alimentos con lote y vencimiento, medicamentos con trazabilidad y además brindan servicios: consultas, vacunas, cirugías y peluquería. ArgentumGo une ambas cosas en la misma ficha: el cliente es el dueño y cada mascota tiene su historial clínico, sus vacunas aplicadas y sus recordatorios.","El sistema avisa automáticamente cuando vence un lote de alimento o un medicamento, y envía recordatorios de vacuna por WhatsApp a la base de clientes."],"bullets":["Ficha por mascota con especie, raza, peso e historial de consultas.","Stock con lote, vencimiento y trazabilidad de medicamentos.","Turnos y agenda por profesional con cobro asociado.","Recordatorios de vacunas y desparasitación por WhatsApp.","Venta de alimentos por kilo fraccionado.","Historia clínica en PDF lista para imprimir o enviar."],"template":["Catálogo de alimentos por marca, raza y edad","Plantilla de agenda de turnos por veterinario","Cartilla de vacunas digital","Alertas de vencimiento de medicamentos","Estados de cuenta con planes de cuotas"]},{"slug":"distribuidoras","name":"Distribuidoras y Mayoristas","short":"Listas por canal, precios por volumen, vendedores con comisiones y repartos optimizados por zona.","icon":"warehouse","photo":"https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=70","grad":["#0ea5e9","#6366f1"],"intro":["Una distribuidora vive de los volúmenes: ArgentumGo maneja listas de precio por canal (kiosco, maxikiosco, supermercado), escalas por cantidad, y descuentos por cliente. Cada vendedor tiene su propia cartera, su comisión calculada al cobro y su informe de rendimiento diario.","El módulo de repartos arma las hojas de ruta por zona con el detalle de bultos, imprime el remito de entregas y controla qué queda pendiente para el próximo viaje."],"bullets":["Escalas de precio por cantidad y listas por canal de venta.","Cartera de clientes por vendedor con comisiones al cobro efectivo.","Hojas de reparto por zona con bultos, kg y firma del cliente.","Facturación masiva por planilla y remitos electrónicos.","Cuenta corriente con cheque en cartera y cheques en pantalla.","Reposición automática según mínimos y ventas promedio."],"template":["Listas mayorista/minorista/por zona","Plantilla de hoja de ruta de reparto","Reporte de recaudación por vendedor","Control de camionetas y carga por chofer","Estadística de ventas por mes vs. año anterior"]},{"slug":"minoristas","name":"Comercios Minoristas y Franquicias","short":"Multi-sucursal con stock en tiempo real, transferencias entre locales y consolidado de franquicia.","icon":"store","photo":"https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=70","grad":["#8b5cf6","#ec4899"],"intro":["Si tenés más de un local, ArgentumGo centraliza la información sin depender de una red LAN: cada sucursal opera con su propio punto de venta y la información se consolida. Podés ver qué vende cada local, transferir mercadería entre sucursales y comparar rentabilidad por punto de venta.","Para franquicias, el sistema permite replicar listas de precio y catálogos estándar, y que cada franquiciado liquide con las mismas reglas de negocio."],"bullets":["Stock por sucursal con transferencias y control de faltantes.","Cajas independientes con cierre Z por local y consolidado central.","Comparativo de ventas, margen y ticket promedio por sucursal.","Precios y promociones replicadas desde la casa central.","Perfiles de usuario por local con permisos diferenciados.","Facturación ARCA por punto de venta independiente."],"template":["Estructura de sucursales + depósitos","Plantilla de transferencia entre locales","Dashboard consolidado multi-sucursal","Reglas de pricing centralizado","Reporte de ranking de locales"]},{"slug":"corralones","name":"Corralones y Materiales","short":"Cemento por bulto, hierro por barra, mixtures por m3: ventas mixtas con delivery y cuentas corrientes de obra.","icon":"hammer","photo":"https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=70","grad":["#f59e0b","#ca8a04"],"intro":["El corralón mezcla unidades imposibles: bultos de cemento, barras de hierro, metros cúbicos de arena, ladrillos por millar. ArgentumGo maneja cada artículo con su unidad propia, conversiones entre bulto y kilo, y descuento de stock por unidad de venta real.","Las obras trabajan a cuenta corriente con plazos: el sistema controla el límite de crédito por cliente-obra, imprime remitos con firma del encargado y avisa cuando una cuenta supera el cupo."],"bullets":["Unidades de venta y conversiones (bulto, kg, m3, millar, barra).","Cuenta corriente por obra con cupo de crédito y alertas.","Remitos de entrega con firma y control por chofer.","Presupuestos convertibles en venta en 1 clic con vencimiento.","Compra por familia de productos con reposición automática.","Facturación ARCA + percepción de IIBB por jurisdicción."],"template":["Catálogo de materiales con conversiones","Plantilla de presupuesto por obra","Hoja de reparto con bultos y kg","Reporte de ventas por familia de material","Control de cheques y pagos a proveedores"]},{"slug":"ferreterias","name":"Ferreterías y Pinturerías","short":"Miles de artículos chicos, colores de pintura fraccionados y reposición automática de mostrador.","icon":"wrench","photo":"https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=70","grad":["#ef4444","#dc2626"],"intro":["La ferretería vende muchos artículos chicos, con Código de Barras propio del proveedor y precios que cambian seguido. ArgentumGo importa los catálogos de proveedores en un clic, actualiza costos y recalcula precios por familia con la política de margen que definas.","En pinturerías, la pintura se fracciona por litro con base, colorante y mano de obra: la plantilla maneja fórmulas de color, mermas y mezclas sin perder trazabilidad de stock."],"bullets":["Búsqueda de artículos por nombre, código o código de barras del proveedor.","Importación de catálogos de proveedores (Excel) en un clic.","Aumentos de precio por familia o proveedor en bloque.","Pintura fraccionada por litro con fórmula de color.","Reposición automática de mostrador con stock mínimo.","Cotizaciones por obra con vigencia y conversión a venta."],"template":["Catálogo ferretería por rubro (electricidad, sanitarios, tornillería)","Plantilla de colores de pintura","Importador de listas de proveedor","Reporte de artículos de alta rotación","Control de herramientas alquiladas o prestadas"]},{"slug":"alimentos","name":"Alimentos y Autoservicios","short":"Pesables, vencimientos por lote, ofertas por semana y control de pérdidas en frutas y verduras.","icon":"basket","photo":"https://images.pexels.com/photos/264636/pexels-photo-264636.jpeg?auto=compress&cs=tinysrgb&w=1200","grad":["#22c55e","#84cc16"],"intro":["Un autoservicio combina góndola, frutas y verduras pesables, fiambres fraccionados y panadería propia. ArgentumGo maneja artículos pesables con balanza, etiquetado de góndola con precio por kilo, y control de vencimientos por lote para evitar pérdidas.","Las ofertas semanales se programan por franja de fecha y se revierten solas al terminar, sin que nadie tenga que tocar los precios a mano un domingo a la noche."],"bullets":["Artículos pesables con balanzas conectadas y etiquetas de góndola.","Control de vencimientos con alertas y descuentos por vencer.","Ofertas programadas por período con reversión automática.","Merma por rubro (frutas, fiambres) con informe de pérdidas.","Compra diaria de verdulería con ingreso rápido por pesaje.","Facturación ARCA con IVA diferenciado por canasta."],"template":["Catálogo de alimentos con subrubros","Plantilla de oferta semanal","Informe de merma y vencidos","Orden de compra automática por rotación","Etiquetas de góndola listas para imprimir"]},{"slug":"bazar-deco","name":"Bazar y Deco","short":"Artículos de exhibición, talles de colores por pieza y temporadas que se renuevan cada año.","icon":"gift","photo":"https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=70","grad":["#ec4899","#f472b6"],"intro":["El bazar y deco mueve mucho SKU con poca unidad por artículo: piezas de exhibición, reemplazos por rotura y cajas surtidas. ArgentumGo maneja composición de productos (set de 6 vasos que se vende suelto), talles y colores, y stock por vidriera y depósito.","Los cambios de temporada (Navidad, Día de la Madre, Día del Padre) se planifican con presupuestos de compra por categoría y comparativa contra la misma temporada del año anterior."],"bullets":["Productos compuestos y venta desarmada (sets, cajas surtidas).","Stock por vidriera, depósito y local con transferencias.","Comparativa de temporada contra año anterior.","Etiquetas y góndola con precio por unidad y por pack.","Rotura y reposición con alertas de faltantes de exhibición.","Facturación ARCA y venta por WhatsApp con envío por cadete."],"template":["Catálogo por ambiente (cocina, living, bazar)","Plantilla de set compuesto","Informe de rotación por temporada","Etiquetas de precio para vidriera","Comparativa de ventas por campaña"]},{"slug":"autopartes","name":"Autopartes y Repuestos","short":"Aplicación por marca-modelo-motor, número de serie y equivalencias entre marcas.","icon":"car","photo":"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=70","grad":["#64748b","#334155"],"intro":["El negocio de autopartes se maneja por aplicación: un determinado repuesto sirve para varios modelos y años. ArgentumGo guarda la aplicación por marca-modelo-motor, las equivalencias entre marcas y el número de serie de cada pieza sensibles (par de amortiguadores, baterías, alternadores).","El presupuesto se arma en pantalla buscando por vehículo y se convierte en venta con el control de devoluciones por pieza mal aplicada."],"bullets":["Aplicación por marca, modelo, versión y año del vehículo.","Equivalencias y cruzadas entre marcas y códigos OEM.","Control de número de serie en piezas electrónicas y baterías.","Presupuestos por vehículo con vigencia y conversión a venta.","Devoluciones con control de motivo y reposición al stock.","Compra automática por mínimo con catálogo de proveedor."],"template":["Catálogo de autopartes con aplicación","Plantilla de equivalencias","Informe de devoluciones por cliente","Presupuesto por vehículo imprimible","Control de garantías por pieza"]},{"slug":"dieteticas","name":"Dietéticas","short":"Venta a granel por peso, lotes con vencimiento corto y fichas nutricionales por producto.","icon":"leaf","photo":"https://images.pexels.com/photos/533342/pexels-photo-533342.jpeg?auto=compress&cs=tinysrgb&w=1200","grad":["#84cc16","#22c55e"],"intro":["La dietética vende a granel: frutos secos, semillas, cereales y legumbres por kilo o por fracción. ArgentumGo maneja el pesaje en mostrador, la conversión entre bolsa y granel, y el control estricto de vencimiento por lote, crítico en productos naturales.","Cada artículo puede llevar su ficha con información nutricional, alérgenos y origen, útil para el cliente celíaco o vegano y para el etiquetado exigido por normativa."],"bullets":["Venta a granel por peso con balanza y precio por kilo.","Conversión bolsa cerrada vs. fracción suelta.","Lotes con vencimiento corto y alertas de rotación.","Ficha nutricional y de alérgenos por producto.","Pedidos por WhatsApp con armado de bolsa y cobro digital.","Estadística de rotación por familia (cereal, fruto seco, infusiones)."],"template":["Catálogo dietética por familia","Plantilla de ficha nutricional","Informe de vencimientos próximos","Etiquetas de granel con precio por kilo","Compra mensual por rotación"]},{"slug":"tecnologia","name":"Tecnología y Celulares (IMEI/Series)","short":"Trazabilidad por IMEI y serie, garantías controladas y comparativas de costo en dólares.","icon":"smartphone","photo":"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=70","grad":["#3b82f6","#06b6d4"],"intro":["La venta de celulares y electrónica exige trazabilidad: cada equipo tiene un IMEI o número de serie único que debe seguirse desde la compra hasta la garantía. ArgentumGo registra el IMEI al ingresar la mercadería, lo asocia a la venta y lo hace disponible en cualquier reclamo de garantía.","Con el costo en dólares y la venta en pesos, el sistema calcula el margen real por equipo con la cotización del día de la compra, evitando perder plata en equipos que estuvieron meses en vidriera."],"bullets":["Alta por IMEI/serie con asignación automática al vender.","Garantía por equipo con fecha de inicio, fin y estado.","Costo en USD con cotización histórica y margen real en ARS.","Servicio técnico asociado: ingreso de equipo, presupuesto y entrega.","Comparativa de precios contra listas de proveedor importadas.","Facturación ARCA con percepciones por condición frente al IVA."],"template":["Catálogo de celulares por marca y modelo","Plantilla de ingreso de servicio técnico","Informe de garantías vigentes","Kardex por IMEI","Estadística de margen por marca"]},{"slug":"indumentaria","name":"Indumentaria y Calzado","short":"Talle y color por artículo, temporadas, liquidaciones por porcentaje y ventas multi-local.","icon":"shirt","photo":"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=70","grad":["#8b5cf6","#6366f1"],"intro":["En indumentaria el artículo es la combinación de modelo + color + talle. ArgentumGo genera esa grilla automáticamente: cargás el modelo una vez y el sistema abre todas las variantes con su stock individual, etiquetas y códigos de barras.","Las liquidaciones de fin de temporada se manejan por porcentaje sobre familia o temporada completa, con reversión automática, y el comparativo de temporada contra el año anterior permite decidir qué comprar para la próxima colección."],"bullets":["Grilla automática de talle y color por modelo.","Etiquetas con código de barras y precio listas para imprimir.","Liquidaciones por % sobre temporada con vencimiento.","Comparativa de temporada vs. año anterior por familia.","Stock por local y depósito con transferencias entre locales.","Devoluciones y cambios controlados por remito interno."],"template":["Grilla de talles por tipo de prenda","Plantilla de liquidación de temporada","Informe de curvado de talles","Etiquetas de góndola y colgado","Ranking de modelos por local"]},{"slug":"estudios-contables","name":"Estudios Contables","short":"Multi-empresa, asientos automáticos, liquidación de impuestos y reportes para cada cliente del estudio.","icon":"calculator","photo":"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=70","grad":["#0ea5e9","#3b82f6"],"intro":["El estudio contable administra muchas empresas a la vez. ArgentumGo funciona multi-empresa: cada cliente del estudio es una empresa con su punto de venta, su CUIT y su base de datos independiente dentro del mismo sistema.","Los asientos se generan automáticamente desde ventas, compras y pagos, la liquidación de IVA e IIBB por jurisdicción sale en minutos, y cada cliente recibe su reporte mensual en PDF o por email."],"bullets":["Multi-empresa con cambio de contexto en 1 clic.","Asientos automáticos desde comprobantes y bancos.","Liquidación de IVA, IIBB por jurisdicción y percepciones.","F.931 de sueldos generado desde la liquidación.","Reportes mensuales por cliente con envío automático.","Auditoría completa de modificaciones con usuario y fecha."],"template":["Plan de cuentas estándar argentina","Plantilla de liquidación mensual","Calendario de vencimientos ARCA","Reporte mensual por cliente","Backup y restauración por empresa"]},{"slug":"clinicas","name":"Clínicas y Servicios","short":"Turnos por profesional, historia del paciente, obras sociales y cobro de prácticas médicas.","icon":"heart","photo":"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=70","grad":["#06b6d4","#10b981"],"intro":["Las clínicas y centros médicos combinan agenda, atención y cobranza. ArgentumGo organiza los turnos por profesional y consultorio, la ficha del paciente con su historia resumida, y la facturación de prácticas y consultas con ARCA, incluyendo planes de pago y obras sociales.","La liquidación por profesional (% de honorarios sobre cada práctica) se calcula sola al cierre del mes, con el detalle de cada atención."],"bullets":["Agenda por profesional, consultorio y especialidad.","Ficha de paciente con historia resumida y documentos.","Facturación de consultas y prácticas con ARCA.","Cobertura por obra social o particular con copago.","Liquidación de honorarios por profesional.","Recordatorios de turno por WhatsApp para reducir ausencias."],"template":["Agenda semanal por consultorio","Plantilla de ficha de paciente","Nomenclador de prácticas con precios","Liquidación de honorarios mensual","Estadística de asistencia por especialidad"]}],"pilares":[{"icon":"cart","name":"Ventas y Facturación ARCA","desc":"Caja rápida, comprobantes electrónicos con QR homologados por ARCA (ex AFIP), notas de crédito y modo offline."},{"icon":"box","name":"Stock Multidepósito","desc":"Control por lote, vencimiento, serie e IMEI, mínimos y máximos, transferencias entre sucursales."},{"icon":"truck","name":"Compras y Proveedores","desc":"Órdenes de compra, recepción parcial, cuentas corrientes de proveedores y reposición automática."},{"icon":"wallet","name":"Tesorería Multicaja","desc":"Cajas por usuario, cheques, tarjetas, QR de pago, transferencias bancarias y conciliación."},{"icon":"chart","name":"Cash Flow Proyectado","desc":"Proyección de ingresos y egresos semana a semana para anticipar la liquidez del negocio."},{"icon":"coins","name":"Contabilidad","desc":"Libro diario y mayor, balances, asientos automáticos desde ventas y compras."},{"icon":"settings","name":"Activo Fijo","desc":"Inventario patrimonial con amortizaciones automáticas y hoja de vida por activo."},{"icon":"users","name":"Sueldos y RRHH","desc":"Liquidación de sueldos argentina, convenios, F.931 y book digital por empleado."},{"icon":"shield","name":"Impuestos IVA / IIBB","desc":"Declaración IVA, percepciones y retenciones de Ingresos Brutos por jurisdicción."}],"why":[{"icon":"zap","title":"El más rápido de Argentina","desc":"Motor nativo para Windows con índices optimizados: abrís la caja en menos de 1 segundo y facturás en 3 clics."},{"icon":"coins","title":"Pago único, no abonos","desc":"Pagás UNA vez y la licencia es tuya para siempre. Sin abonos mensuales que se ajustan por inflación."},{"icon":"shield","title":"Homologado ARCA (ex AFIP)","desc":"Facturación electrónica con QR, F.201, notas de crédito y débito. También trabajá sin internet con modo offline."},{"icon":"cpu","title":"Bajo consumo de RAM","desc":"Corre fluido en PC de bajos recursos con Windows 10 u 11. Ideal para reutilizar equipos que ya tenés."},{"icon":"cloud","title":"Integrado con todo","desc":"MercadoLibre, Tiendanube, Shopify, WooCommerce, WhatsApp, Gmail, IA con OpenAI y Gemini (BYOK)."},{"icon":"users","title":"Soporte humano + IA","desc":"Asesoramiento real por WhatsApp y email, más un asistente IA entrenado con la documentación del sistema."}],"integrations":[{"slug":"arca","name":"ARCA (ex AFIP)","color":"#0f4fd8"},{"slug":"mercadolibre","name":"MercadoLibre","color":"#ffe600","dark":true},{"slug":"tiendanube","name":"Tiendanube","color":"#30c3d6"},{"slug":"woocommerce","name":"WooCommerce","color":"#7f54b3","si":"woocommerce"},{"slug":"shopify","name":"Shopify","color":"#95bf47","si":"shopify"},{"slug":"prestashop","name":"PrestaShop","color":"#df0067","si":"prestashop"},{"slug":"empretienda","name":"Empretienda","color":"#f0459c"},{"slug":"mercadopago","name":"MercadoPago","color":"#00b1ea"},{"slug":"pedidosya","name":"PedidosYa","color":"#ff7e00"},{"slug":"whatsapp","name":"WhatsApp","color":"#25d366","si":"whatsapp"},{"slug":"gmail","name":"Gmail","color":"#ea4335","si":"gmail"},{"slug":"openai","name":"OpenAI","color":"#10a37f","si":"openai"},{"slug":"gemini","name":"Google Gemini","color":"#8b5cf6","si":"googlegemini"},{"slug":"cryptomus","name":"Cryptomus","color":"#1f2937"}],"faqCats":[{"id":"pago-unico","label":"Pago Único y Licencias"},{"id":"arca-offline","label":"Facturación ARCA y Modo Offline"},{"id":"pc","label":"Requerimientos de PC"},{"id":"transferencias","label":"Transferencia por rotura de PC"},{"id":"integraciones","label":"Integraciones (ML / Tiendanube / WhatsApp / BYOK)"},{"id":"soporte","label":"Soporte y Garantía"}],"faq":[{"category":"pago-unico","question":"¿Qué significa exactamente el pago único de por vida?","answer":"Pagás una sola vez el precio de la licencia y el sistema queda habilitado para siempre en la cantidad de PCs que contratás. No hay abono mensual, ni renovaciones obligatorias, ni multas por no pagar. Las actualizaciones del primer año están incluidas; a partir del segundo año, las nuevas versiones se pueden adquirir con un descuento del 70% si las querés (opcional, nunca obligatorio)."},{"category":"pago-unico","question":"¿Qué formas de pago aceptan?","answer":"Podés pagar en pesos argentinos con MercadoPago (tarjeta, débito o efectivo) o en USDT con Cryptomus si preferís pagar con cripto. Al acreditarse el pago el sistema genera tu clave de licencia automáticamente y te envía por email el comprobante junto al link de descarga del instalador."},{"category":"pago-unico","question":"¿La licencia puede instalarse en sucursales distintas?","answer":"Sí. Las licencias se contratan por cantidad de equipos (PCs), no por ubicación: podés instalar 2 PCs en un local y 1 PC en otro sin límite de red LAN ni costo extra por sucursal. Para negocios con varias sucursales unificadas existe el plan Multi-Sucursal."},{"category":"pago-unico","question":"¿Qué es el plan FULL SUITE y qué incluye?","answer":"El plan FULL SUITE habilita equipos ilimitados y desbloquea TODOS los módulos del sistema: Sueldos y RRHH, Contabilidad, Activo Fijo, Impuestos IVA/IIBB, Cash Flow, Compras, Tesorería, Repartos, Mobile, integraciones e-commerce y el asistente de IA (BYOK). Es el plan pensado para distribuidoras, franquicias y estudios contables."},{"category":"arca-offline","question":"¿Cómo funciona la facturación electrónica con ARCA?","answer":"ArgentumGo se conecta con ARCA (ex AFIP) mediante Web Service para emitir Facturas B, A, notas de crédito y débito con QR homologado. El certificado se configura una sola vez desde el panel del sistema y las validaciones de CUIT, condición de IVA y percepciones son automáticas."},{"category":"arca-offline","question":"¿Puedo seguir facturando si se corta el internet?","answer":"Sí. El modo offline permite emitir comprobantes sin conexión y guardarlos en cola cifrada; cuando vuelve el internet, el sistema los presenta automáticamente a ARCA en el orden correspondiente. Tu caja nunca se detiene por un corte de red."},{"category":"pc","question":"¿Qué requisitos tiene mi PC para correr ArgentumGo?","answer":"Muy pocos: Windows 10 u 11, procesador dual core, 4 GB de RAM y 2 GB de disco. El motor está optimizado para consumir poca memoria, por eso es ideal para equipos viejos que ya tenés en el negocio. No requiere servidores ni instalaciones complejas."},{"category":"pc","question":"¿Necesito un servidor para varias PCs?","answer":"No hace falta un servidor dedicado: cualquier PC del negocio puede actuar como equipo principal compartiendo la base en red local. Para plan Multi-Sucursal o equipos en ubicaciones distintas, la sincronización se hace por nube sin depender de una red LAN."},{"category":"transferencias","question":"¿Qué pasa si se me rompe la PC donde está instalada la licencia?","answer":"Entrás a Mi Cuenta con tu email, desvinculás la PC rota (se muestra con su HWID) e instalás en la nueva. Cada licencia incluye 3 transferencias de equipo por año, suficientes para roturas y renovaciones normales de hardware."},{"category":"transferencias","question":"¿Qué pasa si necesito más transferencias de las incluidas?","answer":"Si agotaste las 3 transferencias anuales por una situación excepcional, el soporte puede resetearlas gratis tras verificar la titularidad de la licencia. El límite existe para evitar compartición indebida, no para complicar a los clientes honestos."},{"category":"integraciones","question":"¿Con qué plataformas de e-commerce se integra?","answer":"ArgentumGo sincroniza productos, stock y pedidos con MercadoLibre, Tiendanube, WooCommerce, Shopify, PrestaShop y Empretienda. Los pedidos entran al sistema, descuentan stock y quedan facturables en un clic; el stock se actualiza en todas las canales al mismo tiempo."},{"category":"integraciones","question":"¿Cómo funciona la integración con WhatsApp?","answer":"Podés enviar estados de cuenta, remitos, comprobantes y recordatorios por WhatsApp desde el sistema con un clic, y con la API (módulo add-on) automatizar envíos de pedidos nuevos, vencimientos y campañas a tu base de clientes."},{"category":"integraciones","question":"¿Qué es el BYOK de IA (OpenAI y Gemini)?","answer":"BYOK significa Bring Your Own Key: el sistema te permite conectar tu propia clave de OpenAI o Google Gemini para usar el asistente de IA (consultas en lenguaje natural sobre tus datos, redacción de emails, detección de anomalías) pagando directamente a tu proveedor de IA, sin recargos intermedios."},{"category":"integraciones","question":"¿Puedo cobrar con QR de MercadoPago desde el sistema?","answer":"Sí. La integración con MercadoPago permite generar cobros QR en caja, conciliar automáticamente los pagos recibidos y aplicarlos a la cuenta corriente del cliente sin tipear nada dos veces."},{"category":"soporte","question":"¿Qué incluye el soporte técnico?","answer":"Soporte humano por WhatsApp y email de lunes a sábado, más un asistente de IA disponible 24 hs entrenado con la documentación completa del sistema. La instalación inicial y la capacitación por videollamada están incluidas en todas las licencias."},{"category":"soporte","question":"¿Hay garantía sobre la licencia?","answer":"Sí: garantía de funcionamiento de 12 meses. Si algún módulo contratado no funciona como se describe y no lo podemos resolver, se te devuelve el importe de ese módulo. Sin letra chica."},{"category":"soporte","question":"¿Hacen desarrollos a medida?","answer":"Sí, es nuestra especialidad: \"Nuestra misión es crear soluciones\". Si necesitás un módulo especial, una integración particular o un reporte específico, lo desarrollamos. Podés pedir presupuesto desde la sección Contacto con el botón SOLICITAR."},{"category":"soporte","question":"¿Cómo pruebo el sistema antes de comprarlo?","answer":"Descargá la demo gratis de 48 horas desde el botón de la portada o desde Planes. La demo es el sistema completo con datos de ejemplo, sin compromiso de compra. Al finalizar el período podés activar tu licencia sobre la misma instalación sin perder lo cargado."}],"plans":[{"order":1,"code":"start","name":"ArgentumGo Start","pcs":1,"pcsLabel":"1 PC","priceArs":149000,"features":["Facturación electrónica ARCA con QR","Stock con mínimos y máximos","Caja rápida y tesorería básica","Cuentas corrientes y estados de cuenta","Reportes esenciales y export a Excel","Actualizaciones del primer año incluidas"],"modules":["ventas","stock","caja"]},{"order":2,"code":"pro","name":"ArgentumGo Pro","pcs":3,"pcsLabel":"3 PCs","priceArs":249000,"popular":true,"features":["Todo lo del plan Start","Hasta 3 PCs (pueden estar en sucursales distintas)","Compras y proveedores con reposición automática","Cash Flow proyectado","Multiusuario con permisos por módulo","Integración WhatsApp y Gmail"],"modules":["ventas","stock","caja","compras","cashflow"]},{"order":3,"code":"multi","name":"ArgentumGo Multi-Sucursal","pcs":0,"pcsLabel":"Hasta 5 sucursales unificadas","priceArs":449000,"features":["Todo lo del plan Pro","Hasta 5 sucursales unificadas sin límite de red LAN","Transferencias de stock entre locales","Consolidado central y ranking por sucursal","Impuestos IVA/IIBB por jurisdicción","Repertos y hojas de ruta"],"modules":["ventas","stock","caja","compras","cashflow","impuestos","repartos"]},{"order":4,"code":"full","name":"ArgentumGo FULL SUITE","pcs":-1,"pcsLabel":"Equipos ilimitados","priceArs":749000,"features":["TODOS los módulos desbloqueados","Equipos ilimitados","Contabilidad + Activo Fijo + Sueldos/RRHH","ArgentumGo Mobile incluido","Integraciones e-commerce completas","Asistente IA (BYOK: OpenAI / Gemini)","Prioridad máxima en soporte"],"modules":["*"]}],"modules":[{"order":1,"code":"mod-sueldos","name":"Sueldos y RRHH","priceArs":89000,"desc":"Liquidación argentina, convenios, F.931 y book digital."},{"order":2,"code":"mod-contabilidad","name":"Contabilidad","priceArs":99000,"desc":"Diario, mayor, balances y asientos automáticos."},{"order":3,"code":"mod-activofijo","name":"Activo Fijo","priceArs":59000,"desc":"Patrimonio con amortizaciones y hoja de vida."},{"order":4,"code":"mod-impuestos","name":"Impuestos IVA/IIBB","priceArs":79000,"desc":"Declaración IVA y percepciones/retenciones por jurisdicción."},{"order":5,"code":"mod-cashflow","name":"Cash Flow Proyectado","priceArs":49000,"desc":"Proyección de liquidez semanal y mensual."},{"order":6,"code":"mod-compras","name":"Compras y Proveedores","priceArs":49000,"desc":"Órdenes, recepción parcial y reposición automática."},{"order":7,"code":"mod-tesoreria","name":"Tesorería Multicaja","priceArs":59000,"desc":"Cajas por usuario, cheques, tarjetas y QR de pago."},{"order":8,"code":"mod-repartos","name":"Repartos y Logística","priceArs":49000,"desc":"Hojas de ruta por zona, bultos y firma del cliente."},{"order":9,"code":"mod-mobile","name":"ArgentumGo Mobile","priceArs":69000,"desc":"App móvil para comandas, pedidos y consultas de stock."},{"order":10,"code":"mod-ecommerce","name":"Sincronización E-commerce","priceArs":79000,"desc":"MercadoLibre, Tiendanube, Woo, Shopify, PrestaShop y Empretienda."},{"order":11,"code":"mod-whatsapp","name":"WhatsApp Business API","priceArs":59000,"desc":"Notificaciones automáticas de pedidos, vencimientos y campañas."},{"order":12,"code":"mod-ia","name":"Asistente IA (BYOK)","priceArs":49000,"desc":"Consultas en lenguaje natural con tu clave de OpenAI o Gemini."},{"order":13,"code":"mod-imei","name":"Control IMEI / Series","priceArs":39000,"desc":"Trazabilidad por número de serie y garantías."},{"order":14,"code":"mod-franquicias","name":"Multi-empresa y Franquicias","priceArs":99000,"desc":"Varias empresas en el mismo sistema con consolidado."}],"settings":{"usdt_rate":"1450","download_url":"https://www.argentumgo.com.ar/descargas/ArgentumGo_Setup.exe","whatsapp_number":"5491100000000","updated_terminos":"","updated_privacidad":""},"terminos":"## 1. Objeto y aceptación\nEstos Términos y Condiciones regulan el uso del sitio web y la adquisición de licencias de uso del software ArgentumGo — Sistema de Gestión ERP para Windows (en adelante, \"el Sistema\"), titularidad de Argentum — Sistemas de Gestión (en adelante, \"ArgentumGo\"). La compra de una licencia o la descarga de la demo implica la aceptación plena de estos términos.\n\n## 2. Licencia de uso\nLa licencia es personal, intransferible y de pago único de por vida por la cantidad de equipos (PCs) contratada. La licencia puede instalarse en distintas sucursales o ubicaciones, sin límite de red LAN, respetando la cantidad total de equipos habilitados. Cada licencia incluye hasta 3 transferencias de equipo por año para casos de rotura o reemplazo de hardware.\n\n## 3. Actualizaciones\nLas actualizaciones del primer año desde la compra están incluidas. Las versiones mayores publicadas con posterioridad pueden adquirirse opcionalmente con descuento para clientes licenciatarios; su ausencia no afecta el funcionamiento de la versión adquirida.\n\n## 4. Comprobantes y facturación ARCA\nEl Sistema emite comprobantes electrónicos homologados por ARCA (ex AFIP). El cliente es el único responsable de la obtención, renovación y correcto uso de su certificado digital, Clave Fiscal y altas impositivas correspondientes. ArgentumGo no asume responsabilidad por multas, intereses o sanciones derivadas del uso incorrecto de los datos fiscales cargados por el cliente.\n\n## 5. Pago único y acreditación\nLas compras se procesan a través de MercadoPago (pesos argentinos) o Cryptomus (USDT). La clave de licencia se genera y envía por email al acreditarse el pago. Las licencias pueden ser suspendidas en caso de fraude, contracargo o uso indebido conforme a lo previsto en estas condiciones.\n\n## 6. Soporte y garantía\nToda licencia incluye soporte técnico por WhatsApp y email, capacitación inicial por videollamada y garantía de funcionamiento de 12 meses sobre los módulos contratados. La garantía no cubre fallas de hardware, sistemas operativos fuera de soporte, cortes de internet ni configuraciones fiscales incorrectas del cliente.\n\n## 7. Desarrollos a medida\nLos desarrollos personalizados solicitados se presupuestan por separado y se rigen por su acuerdo específico. El código fuente desarrollado a medida se licencia según lo pactado en cada caso.\n\n## 8. Limitación de responsabilidad\nArgentumGo no garantiza la disponibilidad continua de servicios de terceros (pasarelas de pago, proveedores de IA, marketplaces). En ningún caso la responsabilidad total de ArgentumGo excederá el importe abonado por la licencia.\n\n## 9. Ley aplicable\nEstos términos se rigen por las leyes de la República Argentina. Para cualquier controversia, las partes se someten a la justicia comercial ordinaria con asiento en la Ciudad Autónoma de Buenos Aires.","privacidad":"## 1. Responsable del tratamiento\nLos datos personales recopilados a través de este sitio son tratados por Argentum — Sistemas de Gestión, con domicilio en la República Argentina y casilla de contacto argentumsystem@outlook.com, en carácter de responsable conforme a la Ley N° 25.326 de Protección de Datos Personales.\n\n## 2. Datos que recopilamos\nRecopilamos los datos que usted brinda voluntariamente al comprar una licencia (nombre o razón social, email, CUIT), al registrarse en el Portal de Clientes, al descargar la demo o al contactarnos. El sistema de licenciamiento registra además un identificador de hardware (HWID) de los equipos donde la licencia se activa, con la exclusiva finalidad de controlar la cantidad de instalaciones contratadas.\n\n## 3. Finalidad\nUtilizamos sus datos para: (a) generar y administrar su licencia y habilitar la descarga del software; (b) brindar soporte técnico; (c) enviar comprobantes y notificaciones operativas; (d) mejorar el servicio con estadísticas agregadas y anonimizadas. No vendemos ni cedemos datos personales a terceros con fines publicitarios.\n\n## 4. Servicios de terceros\nLos pagos se procesan por MercadoPago y Cryptomus; los emails se envían mediante proveedores de mensajería electrónica. Dichos proveedores tratan los datos estrictamente para cumplir el servicio contratado y bajo obligaciones de confidencialidad.\n\n## 5. Derechos (acceso, rectificación, supresión)\nConforme a la Ley 25.326 y la Disposición 10/2008 de la AAIP, usted puede ejercer gratuitamente los derechos de acceso, rectificación, cancelación y oposición sobre sus datos escribiendo a argentumsystem@outlook.com. El titular puede solicitar la baja de su cuenta; los registros fiscales y de facturación se conservan durante el plazo legal exigido.\n\n## 6. Seguridad\nAplicamos medidas razonables de seguridad técnica y organizativa: contraseñas almacenadas con cifrado irreversible, sesiones firmadas, transporte HTTPS y backups periódicos de la base de datos.\n\n## 7. Menores\nEl sitio no está dirigido a menores de 18 años y no recopilamos deliberadamente datos de menores.\n\n## 8. Modificaciones\nLa presente Política de Privacidad puede actualizarse. La fecha de última actualización se publica en esta página y las modificaciones sustanciales se notifican a los clientes registrados por email."};
+</script>
+<script>
+/*
+ * Author: Argentum
+ * Platform: ArgentumGo Web & Licensing Portal
+ * Instagram: https://instagram.com
+ * Facebook: https://facebook.com
+ * Soporte: argentumsystem@outlook.com
+ */
+
+// Cliente de la preview autocontenido (sin build): SPA por hash + persistencia en localStorage.
+(function () {
+  "use strict";
+  const D = window.__ARG_DATA__;
+  const LS_KEY = "argentumgo_preview_v1";
+
+  // ---------- Helpers ----------
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function fmtArs(n) {
+    return "$ " + new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 }).format(Math.round(n));
+  }
+  function fmtUsdt(n) {
+    return Number(n).toFixed(2).replace(".", ",") + " USDT";
+  }
+  const ICON_PATHS = {
+    cart: ["M9 22a1 1 0 1 0 0-2 1 1 0 0 0 0 2z", "M20 22a1 1 0 1 0 0-2 1 1 0 0 0 0 2z", "M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"],
+    box: ["M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z", "M3.3 7L12 12l8.7-5", "M12 22V12"],
+    truck: ["M1 3h15v13H1z", "M16 8h4l3 3v5h-7z", "M5.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z", "M18.5 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"],
+    wallet: ["M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z", "M2 10h20", "M16 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"],
+    chart: ["M18 20V10", "M12 20V4", "M6 20v-6"],
+    coins: ["M8 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z", "M18.09 10.37A6 6 0 1 1 10.34 18", "M7 6h1v4"],
+    settings: ["M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "M12 2v3", "M12 19v3", "M2 12h3", "M19 12h3", "M4.9 4.9l2.1 2.1", "M17 17l2.1 2.1", "M19.1 4.9L17 7", "M7 17l-2.1 2.1"],
+    users: ["M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2", "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M23 21v-2a4 4 0 0 0-3-3.87", "M16 3.13a4 4 0 0 1 0 7.75"],
+    shield: ["M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"],
+    zap: ["M13 2L3 14h9l-1 8 10-12h-9l1-8z"],
+    cpu: ["M4 4h16v16H4z", "M9 9h6v6H9z", "M9 1v3", "M15 1v3", "M9 20v3", "M15 20v3", "M1 9h3", "M1 15h3", "M20 9h3", "M20 15h3"],
+    cloud: ["M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"],
+    coffee: ["M18 8h1a4 4 0 0 1 0 8h-1", "M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z", "M6 1v3", "M10 1v3", "M14 1v3"],
+    utensils: ["M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2", "M7 2v20", "M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3z", "M21 15v7"],
+    paw: ["M6 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", "M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", "M18 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z", "M12 13c-3.3 0-6 2.6-6 5.5 0 1.4 1.1 2.5 2.5 2.5 1.2 0 2.3-.7 3.5-.7s2.3.7 3.5.7c1.4 0 2.5-1.1 2.5-2.5 0-2.9-2.7-5.5-6-5.5z"],
+    warehouse: ["M3 21V9l9-6 9 6v12", "M7 21v-8h4v8", "M13 21v-8h4v8", "M3 21h18"],
+    store: ["M3 9l1.5-5h15L21 9", "M3 9v12h18V9", "M10 21v-7h4v7", "M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"],
+    wrench: ["M14.7 6.3a4 4 0 0 0-5.4 5.4L2 19l3 3 7.3-7.3a4 4 0 0 0 5.4-5.4L15 12l-3-3 2.7-2.7z"],
+    basket: ["M4 9h16", "M7 9l2-5", "M17 9l-2-5", "M5 9l1.5 11h11L19 9"],
+    gift: ["M3 8h18v4H3z", "M5 12v9h14v-9", "M12 8v13", "M12 8c-2 0-4.5-1-4.5-3.2A2.1 2.1 0 0 1 12 4a2.1 2.1 0 0 1 4.5.8C16.5 7 14 8 12 8z"],
+    car: ["M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11", "M3 11h18v6H3z", "M7.5 20a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z", "M16.5 20a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"],
+    leaf: ["M4 20C4 12 10 4 22 2c-2 12-8 18-16 18", "M4 20c3-6 8-10 14-12"],
+    smartphone: ["M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z", "M12 18h.01"],
+    shirt: ["M16 2l5.4 1.5a2 2 0 0 1 1.3 2.2l-.5 3.5a1 1 0 0 1-1 .8H19v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V10H2.8a1 1 0 0 1-1-.8l-.5-3.5a2 2 0 0 1 1.3-2.2L8 2a4 4 0 0 0 8 0z"],
+    calculator: ["M4 2h16a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z", "M8 6h8", "M8 10h.01", "M12 10h.01", "M16 10h.01", "M8 14h.01", "M12 14h.01", "M16 14h.01", "M8 18h.01", "M12 18h.01", "M16 18h.01"],
+    heart: ["M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.8 1.1-1.1a5.5 5.5 0 0 0 0-7.7z"],
+    check: ["M20 6L9 17l-5-5"],
+    chev: ["M6 9l6 6 6-6"],
+    arrow: ["M5 12h14", "M12 5l7 7-7 7"],
+    search: ["M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z", "M21 21l-4.35-4.35"],
+    mail: ["M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z", "M22 6l-10 7L2 6"],
+    phone: ["M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.1 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"],
+    whatsapp: ["M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2z", "M8.5 7.5c.3-.7 1.5-.8 1.8-.1l.7 1.4c.2.4 0 .9-.3 1.2l-.5.5c.5 1.2 1.5 2.2 2.7 2.7l.5-.5c.3-.3.8-.5 1.2-.3l1.4.7c.7.3.6 1.5-.1 1.8-.9.4-2 .5-3-.1a9.3 9.3 0 0 1-4.3-4.3c-.6-1-.5-2.1-.1-3z"],
+    download: ["M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", "M7 10l5 5 5-5", "M12 15V3"],
+    x: ["M18 6L6 18", "M6 6l12 12"],
+    lock: ["M3 11h18v11H3z", "M7 11V7a5 5 0 0 1 10 0v4"],
+    refresh: ["M23 4v6h-6", "M1 20v-6h6", "M3.5 9a9 9 0 0 1 14.9-3.4L23 10", "M1 14l4.6 4.4A9 9 0 0 0 20.5 15"],
+    monitor: ["M2 3h20v14H2z", "M8 21h8", "M12 17v4"],
+  };
+  function icon(name, size, color) {
+    const paths = ICON_PATHS[name] || ICON_PATHS.check;
+    const s = size || 20;
+    const c = color ? ' fill="none" stroke="' + color + '"' : ' fill="none" stroke="currentColor"';
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ' + c + ' aria-hidden="true">' + paths.map((d) => '<path d="' + d + '"/>').join("") + "</svg>";
+  }
+  function initialsBadge(name, color, s, dark) {
+    const parts = name.replace(/\(.*\)/, "").trim().split(/\s+/);
+    const ini = (parts.length >= 2 ? parts[0][0] + parts[1][0] : name.slice(0, 2)).toUpperCase();
+    return '<span class="int-fallback" style="width:' + s + "px;height:" + s + "px;font-size:" + Math.round(s * 0.4) + "px;background:" + color + ";color:" + (dark ? "#003399" : "#fff") + '">' + esc(ini) + "</span>";
+  }
+  function imgFail(img) {
+    const f = document.createElement("div");
+    f.className = "rubro-media-fallback";
+    f.style.cssText = "width:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg," + (img.dataset.g1 || "#0052ff") + "," + (img.dataset.g2 || "#0077ff") + ");height:" + (img.dataset.h || 170) + "px;color:#fff";
+    f.innerHTML = icon(img.dataset.icon || "store", 52);
+    if (img.parentElement) img.replaceWith(f);
+  }
+
+  // ---------- Store (persistencia local, simula la base Neon) ----------
+  function uid() { return store.seq++; }
+  function nowISO() { return new Date().toISOString(); }
+  function genKey() {
+    const blk = () => Math.random().toString(16).slice(2, 6).toUpperCase().padEnd(4, "X");
+    return "ARG-" + blk() + "-" + blk() + "-" + blk();
+  }
+  function genPass() { return "Arg-" + Math.random().toString(36).slice(2, 10); }
+  function seedStore() {
+    return {
+      seq: 500,
+      settings: Object.assign({}, D.settings, { terminos: "", privacidad: "", updated_terminos: "", updated_privacidad: "" }),
+      plans: JSON.parse(JSON.stringify(D.plans)),
+      modules: JSON.parse(JSON.stringify(D.modules)),
+      faq: JSON.parse(JSON.stringify(D.faq)),
+      users: [
+        { id: 1, email: "admin@argentumgo.com.ar", password: "Argentum2026!", name: "Administrador Argentum", cuit: "20-00000000-1", role: "admin" },
+        { id: 2, email: "cliente@ejemplo.com.ar", password: "Cliente2026!", name: "Carlos Mendoza", cuit: "20-12345678-9", role: "client" },
+      ],
+      licenses: [
+        { id: 1, key: "ARG-8K2M-4X7Q-9TPZ", planCode: "pro", seats: 3, seatsUsed: 2, transfersUsed: 1, modules: ["ventas", "stock", "caja", "compras", "cashflow"], holderName: "Carlos Mendoza", holderCuit: "20-12345678-9", email: "cliente@ejemplo.com.ar", status: "active", userId: 2, createdAt: nowISO(), devices: [{ id: 1, hwid: "HW-A1B2C3D4E5", name: "PC-CAJA-01", boundAt: nowISO() }, { id: 2, hwid: "HW-F6G7H8I9J0", name: "PC-ADMIN-SUC2", boundAt: nowISO() }] },
+        { id: 2, key: "ARG-1383-0965-F6C0", planCode: "full", seats: 99, seatsUsed: 1, transfersUsed: 0, modules: ["*"], holderName: "HelaSur SRL", holderCuit: "30-71234567-4", email: "compras@heladosur.com.ar", status: "active", userId: null, createdAt: nowISO(), devices: [] },
+        { id: 3, key: "ARG-E1E6-7027-AEC4", planCode: "multi", seats: 3, seatsUsed: 0, transfersUsed: 0, modules: ["ventas", "stock", "caja", "compras", "cashflow", "impuestos", "repartos"], holderName: "Ferrehogar", holderCuit: "30-70987654-1", email: "gestion@ferrehogar.com.ar", status: "active", userId: null, createdAt: nowISO(), devices: [] },
+      ],
+      orders: [
+        { id: "o1", email: "cliente@ejemplo.com.ar", name: "Carlos Mendoza", cuit: "20-12345678-9", items: [{ type: "plan", code: "pro", name: "ArgentumGo Pro", priceArs: 249000 }], amountArs: 249000, method: "mercadopago", status: "paid", licenseKey: "ARG-8K2M-4X7Q-9TPZ", rubro: "alimentos", createdAt: nowISO() },
+        { id: "o2", email: "compras@heladosur.com.ar", name: "HelaSur SRL", cuit: "30-71234567-4", items: [{ type: "plan", code: "full", name: "ArgentumGo FULL SUITE", priceArs: 749000 }], amountArs: 749000, method: "cryptomus", status: "paid", licenseKey: "ARG-1383-0965-F6C0", rubro: "heladerias", createdAt: nowISO() },
+        { id: "o3", email: "gestion@ferrehogar.com.ar", name: "Ferrehogar", cuit: "30-70987654-1", items: [{ type: "plan", code: "multi", name: "ArgentumGo Multi-Sucursal", priceArs: 449000 }], amountArs: 449000, method: "mercadopago", status: "paid", licenseKey: "ARG-E1E6-7027-AEC4", rubro: "ferreterias", createdAt: nowISO() },
+      ],
+      messages: [
+        { id: 1, name: "Lucía Fernández", email: "lucia@dieteticalaplaza.com.ar", phone: "1145678901", type: "custom-dev", body: "Necesito un módulo de vencimientos por lote específico para dietética con alertas a WhatsApp. ¿Cuánto sale?", read: false, createdAt: nowISO() },
+        { id: 2, name: "Martín Gómez", email: "martin@corralonelvillar.com.ar", phone: "1145556677", type: "contacto", body: "Quiero saber si el sistema maneja metros cúbicos de arena y cuenta corriente por obra.", read: false, createdAt: nowISO() },
+      ],
+      mails: [],
+      demoLeads: [],
+      session: null,
+    };
+  }
+  let store;
+  try {
+    store = JSON.parse(localStorage.getItem(LS_KEY) || "null") || seedStore();
+  } catch (e) { store = seedStore(); }
+  function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) {} }
+
+  const COMPETITOR_MONTHLY = 45000;
+  function rate() { return Number(store.settings.usdt_rate) || 1450; }
+
+  // ---------- Chrome (nav + footer + flotante) ----------
+  const NAV = [
+    { href: "#/", label: "Inicio", match: "#/" },
+    { href: "#/rubros", label: "Rubros", match: "#/rubros", mega: true },
+    { href: "#/planes", label: "Planes y Precios", match: "#/planes" },
+    { href: "#/faq", label: "FAQ", match: "#/faq" },
+    { href: "#/contacto", label: "Contacto", match: "#/contacto" },
+  ];
+  function nav() {
+    const cur = location.hash || "#/";
+    return '<header class="navbar"><div class="container navbar-inner">'
+      + '<a href="#/" class="nav-logo"><img src="' + D.site.logoNavbar + '" alt="ArgentumGo" onerror="this.style.display=\'none\'"/><span style="color:#0057ff">ArgentumGo</span></a>'
+      + '<nav class="nav-links" aria-label="Navegación principal">'
+      + NAV.map((n) => {
+          const cls = "nav-link" + (cur === n.match || (n.match !== "#/" && cur.indexOf(n.match) === 0) ? " active" : "");
+          if (n.mega) {
+            const mega = D.rubros.slice(0, 13).map((r) => '<a href="#/rubros/' + r.slug + '"><span class="mi">' + icon(r.icon, 16) + "</span> " + esc(r.name) + "</a>").join("")
+              + '<div class="mega-more"><a href="#/rubros">Ver todos los rubros (' + D.rubros.length + ") →</a></div>";
+            return '<div class="nav-item"><a href="' + n.href + '" class="' + cls + '">' + n.label + ' <span class="nav-caret"></span></a><div class="mega">' + mega + "</div></div>";
+          }
+          return '<div class="nav-item"><a href="' + n.href + '" class="' + cls + '">' + n.label + "</a></div>";
+        }).join("")
+      + '</nav><div class="nav-actions">'
+      + '<a href="#/mi-cuenta" class="btn btn-ghost btn-sm">' + icon("lock", 15) + " Mi Cuenta</a>"
+      + '<a href="#/contacto" class="btn btn-primary btn-sm">' + icon("whatsapp", 15) + ' <span class="hidemob">Hablar con un Asesor</span></a>'
+      + '<button class="nav-burger" aria-label="Abrir menú" onclick="ARG.toggleMenu()"><span></span><span></span><span></span></button>'
+      + "</div></div>"
+      + '<div class="nav-mobile" id="navmob">'
+      + NAV.map((n) => '<a href="' + n.href + '" onclick="ARG.toggleMenu()">' + n.label + "</a>").join("")
+      + D.rubros.map((r) => '<a href="#/rubros/' + r.slug + '" class="msub" onclick="ARG.toggleMenu()">' + esc(r.name) + "</a>").join("")
+      + '<a href="#/mi-cuenta" onclick="ARG.toggleMenu()">Mi Cuenta</a>'
+      + "</div></header>";
+  }
+  function footer() {
+    return '<footer class="footer"><div class="container"><div class="footer-grid">'
+      + '<div><div class="brand-line"><img src="' + D.site.logoLetter + '" alt="ArgentumGo" onerror="this.style.display=\'none\'"/><b style="color:#fff;font-family:var(--font-head);font-size:20px">ArgentumGo</b></div>'
+      + "<p style=\"max-width:320px\">El sistema de gestión ERP para Windows más rápido de Argentina. Pagás UNA sola vez y es tuyo para siempre.</p>"
+      + '<p style="margin-top:12px"><a href="mailto:' + D.site.email + '" style="display:inline-flex;align-items:center;gap:8px">' + icon("mail", 15) + " " + D.site.email + "</a></p></div>"
+      + '<div><h4>Producto</h4><a href="#/planes">Planes y Precios</a><a href="#/planes">Demo Gratis 48 hs</a><a href="#/rubros">Rubros Soportados</a><a href="#/faq">Preguntas Frecuentes</a><a href="#/mi-cuenta">Mi Cuenta</a></div>'
+      + '<div><h4>Rubros destacados</h4>' + D.rubros.slice(0, 6).map((r) => '<a href="#/rubros/' + r.slug + '">' + esc(r.name) + "</a>").join("") + '<a href="#/rubros">Ver todos los rubros →</a></div>'
+      + '<div><h4>Contacto</h4><a href="#/contacto">Hablar con un Asesor</a><a href="#/contacto">Desarrollos a Medida</a><a href="https://instagram.com/argentumecosystem" target="_blank" rel="noopener">Instagram @argentumecosystem</a><a href="https://facebook.com/argentumecosystem" target="_blank" rel="noopener">Facebook @argentumecosystem</a><a href="#/terminos">Términos y Condiciones</a><a href="#/privacidad">Política de Privacidad</a></div>'
+      + "</div><div class=\"footer-bottom\"><span>© " + new Date().getFullYear() + " Argentum — Sistemas de Gestión. Todos los derechos reservados.</span><span>Hecho en Argentina · Compatible con Windows 10 / 11 · Facturación ARCA (ex AFIP)</span></div></div></footer>"
+      + '<a href="#/contacto" class="float-cta" aria-label="Hablar con un asesor">' + icon("whatsapp", 20) + " Hablar con un Asesor</a>";
+  }
+  function rubroImg(r, h) {
+    return '<img src="' + r.photo + '" alt="' + esc(r.name) + '" loading="lazy" style="width:100%;height:' + h + 'px;object-fit:cover" onerror="ARG.imgFail(this)" data-g1="' + r.grad[0] + '" data-g2="' + r.grad[1] + '" data-icon="' + r.icon + '" data-h="' + h + '"/>';
+  }
+  function parseLegal(md) {
+    const blocks = [];
+    let cur = { items: [] };
+    md.split("\n").forEach((raw) => {
+      const line = raw.trim();
+      if (!line) return;
+      if (line.indexOf("## ") === 0) { if (cur.h || cur.items.length) blocks.push(cur); cur = { h: line.slice(3), items: [] }; }
+      else if (line.indexOf("- ") === 0) cur.items.push({ text: line.slice(2), li: true });
+      else cur.items.push({ text: line });
+    });
+    if (cur.h || cur.items.length) blocks.push(cur);
+    return blocks;
+  }
+  function legalHtml(md, updated) {
+    return '<div class="legal-content"><span class="kicker">' + icon("shield", 14) + " Documento legal</span>"
+      + (updated ? '<p class="updated">Última actualización: ' + esc(updated) + "</p>" : "")
+      + parseLegal(md).map((b) => (b.h ? "<h2>" + esc(b.h) + "</h2>" : "") + b.items.map((it) => (it.li ? "<ul><li>" + esc(it.text) + "</li></ul>" : "<p>" + esc(it.text) + "</p>")).join("")).join("")
+      + "</div>";
+  }
+  function jsonld(el) {
+    const tag = document.getElementById("ld");
+    if (tag) tag.textContent = JSON.stringify(el);
+  }
+
+  function intMark(i, size) {
+    const s = size || 32;
+    if (i.si) {
+      return '<img src="https://cdn.simpleicons.org/' + i.si + "/" + i.color.replace("#", "") + '" width="' + s + '" height="' + s + '" alt="' + esc(i.name) + '" loading="lazy" onerror="ARG.intFail(this)" data-name="' + esc(i.name) + '" data-color="' + i.color + '" data-dark="' + (i.dark ? 1 : 0) + '"/>';
+    }
+    return initialsBadge(i.name, i.color, s, i.dark);
+  }
+  window.ARG = {
+    esc: esc, icon: icon, imgFail: imgFail, rate: rate, fmtArs: fmtArs, fmtUsdt: fmtUsdt,
+    initialsBadge: initialsBadge,
+    intFail(img) {
+      const el = document.createElement("span");
+      el.innerHTML = initialsBadge(img.dataset.name, img.dataset.color, 32, img.dataset.dark);
+      img.replaceWith(el.firstChild);
+    },
+    rubroImg: rubroImg,
+    toggleMenu() { const m = document.getElementById("navmob"); if (m) m.classList.toggle("open"); },
+  };
+  // ---------- Mockups (interfaz ilustrativa del sistema) ----------
+  function pseudoQr(size) {
+    const s = size || 56;
+    let cells = [], seed = 42;
+    for (let i = 0; i < 144; i++) { seed = (seed * 1103515245 + 12345) % 2147483648; cells.push((seed >> 16) % 100 > 46); }
+    const finder = (x, y) => '<rect x="' + x + '" y="' + y + '" width="7" height="7" fill="#0f172a"/><rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#fff"/><rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" fill="#0f172a"/>';
+    let dots = "";
+    for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) {
+      const skip = (i < 8 && j < 8) || (i < 8 && j >= 4 && j < 12) || (i >= 4 && i < 12 && j < 8);
+      if (!skip && cells[i * 12 + j]) dots += '<rect x="' + i + '" y="' + j + '" width="1" height="1" fill="#0f172a"/>';
+    }
+    return '<svg viewBox="0 0 12 12" width="' + s + '" height="' + s + '" class="app-qr" aria-label="Código QR ARCA"><rect width="12" height="12" fill="#fff"/>' + dots + finder(0, 0) + finder(5, 0) + finder(0, 5) + "</svg>";
+  }
+  function win(title, body) {
+    return '<div class="app-window"><div class="app-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">' + title + "</span></div><div class=\"app-body\">" + body + "</div></div>";
+  }
+  function mockCaja() {
+    return win("ArgentumGo — Caja Rápida (F2 buscar artículo)",
+      '<div class="app-kpi"><div><span>Ticket actual</span><b class="mono">$ 48.750</b></div><div><span>Ítems</span><b class="mono">7</b></div><div><span>Medio de pago</span><b style="color:#10b981">QR MercadoPago</b></div></div>'
+      + '<div class="app-row"><span class="grow">Yerba Playadito 1kg</span><b>2 x $4.500</b><span class="app-tag ok">F9</span></div>'
+      + '<div class="app-row"><span class="grow">Gaseosa 2.25 L</span><b>1 x $2.890</b><span class="app-tag ok">Stock OK</span></div>'
+      + '<div class="app-row"><span class="grow">Pan lactal x unidad</span><b>3 x $1.200</b><span class="app-tag warn">Últimas 4</span></div>'
+      + '<div class="app-row"><span class="grow">Descuento cliente Juan Pérez (5%)</span><b>-$ 579</b><span class="app-tag ok">CTA CTE</span></div>');
+  }
+  function mockFactura() {
+    return win("Factura Electrónica B — ARCA (ex AFIP) #0002-00041832",
+      '<div class="app-factura"><div class="head"><div><b style="font-family:var(--font-head)">FACTURA B</b><div style="font-size:11px;color:#64748b">P.V. 0002 · N° 00041832</div><div style="font-size:11px;color:#64748b">CAE: 28456193084721 · VTO: 21/12/2026</div></div>' + pseudoQr(56) + "</div>"
+      + '<div class="app-line"><span>Cliente: HelaSur SRL · 30-71234567-4 · Resp. Inscripto</span></div>'
+      + '<div class="app-line"><span>2 x Heladera por kg</span><span>$ 18.400</span></div>'
+      + '<div class="app-line"><span>1 x Cono 3 gustos</span><span>$ 4.350</span></div>'
+      + '<div class="app-total"><span>TOTAL</span><span>$ 26.914</span></div></div>'
+      + '<div style="margin-top:10px;font-size:11px;color:#10b981;font-weight:700">Aprobado por ARCA · QR homologado · Modo offline disponible</div>');
+  }
+  function mockDash() {
+    const bars = [42, 58, 35, 74, 66, 88, 54];
+    return win("Dashboard — Ventas de la semana",
+      '<div class="app-kpi"><div><span>Ventas hoy</span><b class="mono">$ 412.300</b></div><div><span>Margen</span><b style="color:#10b981">32,4%</b></div><div><span>PCs activas</span><b class="mono">3</b></div></div>'
+      + '<div class="app-bars">' + bars.map((h) => '<i style="height:' + h + '%"></i>').join("") + "</div>"
+      + '<div style="display:flex;justify-content:space-between;font-size:10.5px;color:#64748b;padding:4px 6px 0"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>');
+  }
+  function mockRepartos() {
+    return win("Repartos — Hoja de ruta Zona Norte",
+      '<div class="app-row"><span class="grow">Kiosco La Esquina · 12 bultos</span><span class="app-tag ok">ENTREGADO</span></div>'
+      + '<div class="app-row"><span class="grow">Super El Progreso · 34 bultos</span><span class="app-tag warn">EN CAMINO</span></div>'
+      + '<div class="app-row"><span class="grow">Almacén Rosita · 8 bultos</span><span class="app-tag ok">ENTREGADO</span></div>'
+      + '<div class="app-row"><span class="grow">Maxi Belgrano · 21 bultos</span><span class="app-tag warn">PENDIENTE</span></div>'
+      + '<div style="margin-top:10px;font-size:11px;color:#64748b">Chofer: Diego S. · Camioneta FI-24 · Firma digital del cliente al entregar</div>');
+  }
+  function mockMobile() {
+    return '<div style="display:flex;justify-content:center">' + win("ArgentumGo Mobile",
+      '<div class="app-kpi"><div><span>Ventas del día</span><b class="mono">$ 96.400</b></div></div>'
+      + '<div class="app-row"><span class="grow">Mesa 4 — 2 cafés + tostado</span><span class="app-tag ok">COBRADO</span></div>'
+      + '<div class="app-row"><span class="grow">Mesa 7 — pinta + papas</span><span class="app-tag warn">EN CURSO</span></div>'
+      + '<div class="app-row"><span class="grow">Stock: Guinnes 1L</span><b>12 un.</b></div>').replace('<div class="app-window"', '<div class="app-window" style="max-width:320px"') + "</div>";
+  }
+  function integrationGrid() {
+    return '<div class="integrations">' + D.integrations.map((i) => '<div class="int-card" title="Integración oficial con ' + esc(i.name) + '"><span class="mark">' + intMark(i) + "</span><b>" + esc(i.name) + "</b></div>").join("") + "</div>";
+  }
+
+  // ---------- Páginas ----------
+  function pageHome() {
+    jsonld({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "ArgentumGo", applicationCategory: "BusinessApplication", operatingSystem: "Windows 10, Windows 11", offers: { "@type": "Offer", priceCurrency: "ARS", price: "149000" } });
+    document.title = "ArgentumGo — Sistema de Gestión ERP para Windows | Pago Único, sin abonos";
+    const pilares = D.pilares.map((p) => '<li>' + icon("check", 16) + " <span><b>" + esc(p.name) + "</b> — " + esc(p.desc) + "</span></li>").join("");
+    const why = D.why.map((w) => '<div class="card"><span class="icon-tile">' + icon(w.icon) + "</span><h3>" + esc(w.title) + "</h3><p>" + esc(w.desc) + "</p></div>").join("");
+    const teaser = D.rubros.slice(0, 8).map((r) => '<a href="#/rubros/' + r.slug + '" class="card rubro-card"><div class="rubro-media">' + rubroImg(r, 150) + '</div><div class="rubro-body"><h3>' + esc(r.name) + "</h3><p>" + esc(r.short.slice(0, 92)) + "…</p>" + '<span class="link">Ver solución ' + icon("arrow", 14) + "</span></div></a>").join("");
+    const filas = [1, 2, 3].map((y) => {
+      const mensual = COMPETITOR_MONTHLY * 12 * y;
+      return "<tr><td><b>" + y + (y === 1 ? " año" : " años") + "</b></td><td class=\"mono\">" + fmtArs(mensual) + "</td><td class=\"mono\">" + fmtArs(149000) + "</td><td class=\"mono\">" + fmtArs(mensual - 149000) + "</td></tr>";
+    }).join("");
+    return '<main><section class="hero"><div class="container"><div class="hero-inner">'
+      + '<span class="badge-white">' + icon("monitor", 15) + " Compatible con Windows 10 / 11 · Bajo consumo de RAM</span>"
+      + '<h1>El Sistema de Gestión para Windows <span class="hl">más rápido de Argentina</span>. Sin abonos mensuales: Pagás UNA sola vez y es tuyo para siempre.</h1>'
+      + '<p class="lead">Facturación electrónica ARCA (ex AFIP), stock, tesorería, sueldos, contabilidad e integraciones con MercadoLibre, Tiendanube, WhatsApp e IA. Todo en un ERP nativo para Windows.</p>'
+      + '<div class="hero-cta"><a href="#/planes" class="btn btn-white btn-lg">Ver Planes de Pago Único ' + icon("arrow", 17) + '</a><a href="#/planes" class="btn btn-outline-white btn-lg">' + icon("download", 17) + " Descargar Demo Gratis 48 hs</a></div></div>"
+      + '<div class="hero-stats"><div class="hero-stat"><b>Pago único</b><span>Sin abonos mensuales, para siempre</span></div><div class="hero-stat"><b>+' + D.rubros.length + ' rubros</b><span>Plantillas preconfiguradas por sector</span></div><div class="hero-stat"><b>ARCA listo</b><span>Factura con QR homologada + modo offline</span></div><div class="hero-stat"><b>Soporte humano + IA</b><span>WhatsApp, email y asistente 24 hs</span></div></div></div></section>'
+      + '<section class="section"><div class="container"><div class="center"><span class="kicker">' + icon("zap", 14) + " ¿Por qué ArgentumGo?</span><h2 class=\"section-title\">Gestión profesional sin costos ocultos</h2><p class=\"section-sub\">Diseñado por y para comercios argentinos: rápido en PC de bajos recursos, homologado ARCA y con licencia de pago único que no se ajusta con la inflación.</p></div>"
+      + '<div class="grid grid-3" style="margin-top:44px">' + why + "</div></div></section>"
+      + '<section class="section section-alt"><div class="container"><div class="split"><div class="advisor-wrap">'
+      + '<img src="' + D.site.advisorImg + '" alt="Asesor de ArgentumGo mostrando el sistema en la tablet" class="advisor-img" onerror="this.style.display=\'none\'"/>'
+      + '<div class="advisor-badge"><span class="live"></span> Asesoramiento real, no robots: probá el sistema en vivo</div></div>'
+      + '<div><span class="kicker">' + icon("users", 14) + " Los 9 pilares ERP</span><h2 class=\"section-title\">Todo tu negocio en un solo sistema</h2><p class=\"section-sub\">Un asesor te muestra en vivo cómo ArgentumGo cubre la operatoria completa: de la venta en mostrador al balance y los sueldos, sin pagar módulos aparte.</p>"
+      + '<ul class="check-list">' + pilares + '<li>' + icon("check", 16) + " <span><b>ArgentumGo Mobile</b> — comandas y pedidos desde el celular.</span></li></ul>"
+      + '<div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap"><a href="#/contacto" class="btn btn-primary">Pedir demostración en vivo</a><a href="#/planes" class="btn btn-ghost">Ver planes</a></div></div></div></div></section>'
+      + '<section class="section"><div class="container"><div class="center"><span class="kicker">' + icon("monitor", 14) + " El sistema por dentro</span><h2 class=\"section-title\">Interfaz rápida, pensada para facturar en 3 clics</h2><p class=\"section-sub\">Así se ve ArgentumGo en tu PC: caja rápida, comprobantes ARCA con QR, dashboard de ventas y hojas de reparto.</p></div>"
+      + '<div class="grid grid-2" style="margin-top:44px">' + mockCaja() + mockFactura() + mockDash() + mockRepartos() + "</div>" + mockMobile() + "</div></section>"
+      + '<section class="section section-alt"><div class="container"><div class="center"><span class="kicker">' + icon("cloud", 14) + " Integraciones oficiales</span><h2 class=\"section-title\">Conectado con tu e-commerce y tus cobros</h2><p class=\"section-sub\">Sincronizá stock y pedidos, cobrá con QR, notificá por WhatsApp y usá IA con tus propias claves (BYOK).</p></div><div style=\"margin-top:40px\">" + integrationGrid() + "</div></div></section>"
+      + '<section class="section"><div class="container"><div class="center"><span class="kicker verde">' + icon("coins", 14) + " Comparativa de ahorro</span><h2 class=\"section-title\">Cuánto ahorra tu comercio con el pago único</h2><p class=\"section-sub\">Contra un sistema de gestión con abono mensual típico (" + fmtArs(COMPETITOR_MONTHLY) + "/mes, valor referencial de mercado), la licencia de ArgentumGo se paga sola.</p></div>"
+      + '<div style="overflow-x:auto;margin-top:40px"><table class="table-comp"><thead><tr><th>Plazo</th><th>Sistemas con abono mensual (Tango / Colppy / Xubio)</th><th>ArgentumGo (Pago Único)</th><th>Ahorro estimado</th></tr></thead><tbody>' + filas + "</tbody></table></div>"
+      + '<p class="skeleton-note center" style="margin-top:12px">Valores referenciales editables desde el Panel de Administración. Los abonos de terceros suelen ajustarse por inflación; tu licencia ArgentumGo no se ajusta nunca.</p></div></section>'
+      + '<section class="section section-alt"><div class="container"><div class="center"><span class="kicker">' + icon("store", 14) + " " + D.rubros.length + ' rubros soportados</span><h2 class="section-title">Tu rubro, tu plantilla lista para usar</h2></div><div class="grid grid-4" style="margin-top:40px">' + teaser + '</div><div class="center" style="margin-top:30px"><a href="#/rubros" class="btn btn-primary">Ver todos los rubros ' + icon("arrow", 16) + "</a></div></div></section>"
+      + '<section class="section"><div class="container">'
+      + '<div class="card" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;background:var(--bg-soft)"><span class="icon-tile verde" style="width:58px;height:58px">' + icon("phone", 26) + '</span><div style="flex:1;min-width:260px"><h3 style="margin-top:0">Soporte Técnico Humano + IA, los dos incluidos</h3><p>Te atiende gente que conoce tu rubro por WhatsApp y email, y un asistente IA 24 hs entrenado con la documentación completa. Instalación y capacitación incluidas en cualquier licencia.</p></div><a href="#/contacto" class="btn btn-success btn-lg">Contactar Soporte</a></div>'
+      + '<div class="cta-green" style="margin-top:28px"><div><h3>Nuestra misión es crear soluciones: Desarrollo de Software a Medida</h3><p>¿Necesitás un módulo especial, una integración particular o un reporte único para tu negocio? Lo desarrollamos para vos.</p></div><a href="#/contacto" class="btn btn-white btn-lg">SOLICITAR ' + icon("arrow", 17) + "</a></div>"
+      + "</div></section></main>";
+  }
+
+  function pageRubros() {
+    document.title = "Rubros Soportados — Sistema de Gestión por Industria | ArgentumGo";
+    jsonld({ "@context": "https://schema.org", "@type": "CollectionPage", name: "Rubros soportados por ArgentumGo" });
+    const cards = D.rubros.map((r) => '<a href="#/rubros/' + r.slug + '" class="card rubro-card"><div class="rubro-media">' + rubroImg(r, 170) + '</div><div class="rubro-body"><h3>' + esc(r.name) + "</h3><p>" + esc(r.short) + "</p>" + '<span class="link">Ver página del rubro ' + icon("arrow", 14) + "</span></div></a>").join("");
+    return '<main><div class="container page-head"><span class="kicker">' + icon("store", 14) + " " + D.rubros.length + ' rubros</span><h1>Un sistema que ya conoce tu rubro</h1><p>Cada rubro tiene su plantilla preconfigurada: catálogo de artículos, comprobantes, reportes y flujos de trabajo listos para tu operatoria diaria. Elegí tu sector y mirá cómo ArgentumGo lo resuelve.</p></div><section class="section" style="padding-top:20px"><div class="container"><div class="grid grid-4">' + cards + "</div></div></section></main>";
+  }
+
+  function pageRubro(slug) {
+    const r = D.rubros.find((x) => x.slug === slug);
+    if (!r) return pageRubros();
+    document.title = "Sistema de Gestión para " + r.name + " | ArgentumGo";
+    jsonld({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "ArgentumGo para " + r.name, applicationCategory: "BusinessApplication", operatingSystem: "Windows 10, Windows 11", description: r.short });
+    const bullets = r.bullets.map((b) => "<li>" + icon("check", 16) + " <span>" + esc(b) + "</span></li>").join("");
+    const template = r.template.map((t) => "<li>" + icon("check", 15) + ' <span style="font-size:14.5px">' + esc(t) + "</span></li>").join("");
+    const otros = D.rubros.filter((x) => x.slug !== slug).slice(0, 4).map((o) => '<a href="#/rubros/' + o.slug + '" class="card" style="display:flex;gap:12px;align-items:center"><span class="icon-tile">' + icon(o.icon, 18) + '</span><b style="font-family:var(--font-head);font-size:14.5px">' + esc(o.name) + "</b></a>").join("");
+    return '<main><div class="container page-head"><nav class="breadcrumb" aria-label="Ruta"><a href="#/">Inicio</a><span class="sep">/</span><a href="#/rubros">Rubros</a><span class="sep">/</span><span>' + esc(r.name) + '</span></nav><span class="kicker">' + icon(r.icon, 14) + " Rubro soportado</span><h1>Sistema de Gestión para " + esc(r.name) + "</h1><p>" + esc(r.short) + "</p></div>"
+      + '<section class="section" style="padding-top:24px"><div class="container"><div class="rubro-hero"><div><h2 style="font-size:26px;margin-bottom:14px">Cómo ArgentumGo resuelve tu operatoria diaria</h2>'
+      + r.intro.map((p) => '<p style="color:var(--muted);margin-bottom:12px;font-size:16px">' + esc(p) + "</p>").join("")
+      + '<ul class="check-list">' + bullets + '</ul><div style="display:flex;gap:12px;margin-top:26px;flex-wrap:wrap"><a href="#/planes" class="btn btn-primary btn-lg">Ver Planes de Pago Único</a><a href="#/contacto" class="btn btn-ghost btn-lg">Pedir demostración de este rubro</a></div></div>'
+      + '<div class="rubro-hero-img">' + rubroImg(r, 340) + '<div style="padding:18px 22px;border-top:1px solid var(--border);background:#fff"><b style="font-family:var(--font-head);font-size:15px">Plantilla preconfigurada incluida</b><ul class="check-list" style="margin-top:8px">' + template + "</ul></div></div></div></div></section>"
+      + '<section class="section section-alt"><div class="container"><h2 style="font-size:24px;margin-bottom:20px">Otros rubros que te pueden interesar</h2><div class="grid grid-4">' + otros + "</div></div></section></main>";
+  }
+
+  // ---------- Planes + checkout ----------
+  const cart = { items: null, method: "mercadopago", form: { email: "", name: "", cuit: "", rubro: "general" }, stage: "form", licenseKey: "", password: "", error: "" };
+  function pagePlanes() {
+    document.title = "Planes y Precios — Pago Único de Por Vida, Sin Abonos Mensuales | ArgentumGo";
+    jsonld({ "@context": "https://schema.org", "@type": "OfferCatalog", name: "Planes ArgentumGo", itemListElement: store.plans.map((p) => ({ "@type": "Offer", priceCurrency: "ARS", price: p.priceArs, name: p.name })) });
+    const cards = store.plans.map((p) => '<div class="card plan-card' + (p.popular ? " popular" : "") + '">'
+      + (p.popular ? '<span class="plan-tag">Más elegido</span>' : "")
+      + '<div class="plan-name">' + esc(p.name) + '</div><div class="plan-pcs">' + esc(p.pcsLabel) + '</div><div class="plan-price">' + fmtArs(p.priceArs) + '</div><div class="plan-note">Pago único · tuyo para siempre</div>'
+      + '<ul class="plan-feats">' + p.features.map((f) => "<li>" + icon("check", 15) + " " + esc(f) + "</li>").join("") + "</ul>"
+      + '<button class="btn btn-primary" onclick="ARG.buy(\'plan\',\'' + p.code + '\')">Comprar ahora</button></div>').join("");
+    const mods = store.modules.map((m) => '<div class="card" style="display:flex;flex-direction:column"><h3 style="margin-top:0;margin-bottom:4px">' + esc(m.name) + "</h3><p style=\"flex:1\">" + esc(m.desc) + '</p><div class="plan-price" style="font-size:26px;margin:10px 0 4px">' + fmtArs(m.priceArs) + "<small> · ≈ " + fmtUsdt(m.priceArs / rate()) + "</small></div>" + '<button class="btn btn-ghost" onclick="ARG.buy(\'module\',\'' + m.code + '\')">' + icon("box", 15) + " Agregar módulo</button></div>").join("");
+    return '<main><div class="container page-head center"><span class="kicker">' + icon("coins", 14) + ' Planes y Precios</span><h1>Elegí tu licencia. Pagás UNA vez. Es tuya para siempre.</h1><p>Las licencias se contratan por cantidad de equipos (PCs) y pueden instalarse en distintas sucursales o ubicaciones, sin límite de red LAN. Actualizaciones del primer año incluidas en todos los planes.</p></div>'
+      + '<section class="section" style="padding-top:10px"><div class="container">'
+      + '<div class="plans-banner"><b>PAGO ÚNICO DE POR VIDA <span class="sep">·</span> SIN ABONOS MENSUALES <span class="sep">·</span> ACTUALIZACIONES DE PRIMER AÑO INCLUIDAS</b><span class="pill">Garantía 12 meses</span><span class="pill">Transferencia por rotura de PC: 3/año</span></div>'
+      + '<div class="seat-toggle"><span style="font-weight:700;font-family:var(--font-head);font-size:15px">Cantidad de equipos:</span>'
+      + '<button class="seat-btn active" onclick="ARG.filterSeats(this,\'all\')">Ver todos</button><button class="seat-btn" onclick="ARG.filterSeats(this,\'1\')">1 PC</button><button class="seat-btn" onclick="ARG.filterSeats(this,\'3\')">3 PCs</button><button class="seat-btn" onclick="ARG.filterSeats(this,\'multi\')">Multi-sucursal</button><button class="seat-btn" onclick="ARG.filterSeats(this,\'unlim\')">Ilimitados</button></div>'
+      + '<p class="skeleton-note center" style="margin:10px 0 34px">Las licencias pueden instalarse en distintas sucursales o ubicaciones (sin límite de red LAN): la cantidad contratada es de equipos, no de locales.</p>'
+      + '<div id="plansGrid" class="grid grid-4">' + cards + '</div>'
+      + '<div class="card" style="margin-top:34px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--bg-soft)"><span class="icon-tile">' + icon("download", 22) + '</span><div style="flex:1;min-width:240px"><b style="font-family:var(--font-head);font-size:16px">Demo Gratis 48 hs</b><p style="color:var(--muted);font-size:14.5px">Descargá el sistema completo con datos de ejemplo y probalo 48 horas. Después activás tu licencia sobre la misma instalación sin perder nada.</p></div><a class="btn btn-ghost" href="#" onclick="ARG.demoDownload(event)">Descargar Demo (48 hs)</a></div>'
+      + '<h2 style="font-size:28px;margin:54px 0 8px;font-family:var(--font-head)">Módulos individuales (Add-ons)</h2><p style="color:var(--muted);margin-bottom:26px">Sumá módulos a cualquier plan. Precios en pesos argentinos con conversión en tiempo real a USDT (cotización editable desde el panel).</p>'
+      + '<div class="grid grid-3">' + mods + "</div></div></section></main>";
+  }
+  function buy(type, code) {
+    if (type === "plan") {
+      const p = store.plans.find((x) => x.code === code);
+      cart.items = [{ type: "plan", code: p.code, name: p.name, priceArs: p.priceArs }];
+    } else {
+      const m = store.modules.find((x) => x.code === code);
+      cart.items = [{ type: "module", code: m.code, name: m.name, priceArs: m.priceArs }];
+    }
+    cart.stage = "form"; cart.licenseKey = ""; cart.password = ""; cart.error = "";
+    openModal();
+  }
+  function modalHtml() {
+    const total = (cart.items || []).reduce((a, c) => a + c.priceArs, 0);
+    const usdt = total / rate();
+    let body = "";
+    if (cart.stage === "form") {
+      body = '<div class="field"><label>Email</label><input class="input" type="email" placeholder="tunegocio@email.com" value="' + esc(cart.form.email) + '" onchange="ARG.form(\'email\', this.value)"/></div>'
+        + '<div class="field"><label>Nombre / Razón Social</label><input class="input" placeholder="Juan Pérez / Mi Negocio SRL" value="' + esc(cart.form.name) + '" onchange="ARG.form(\'name\', this.value)"/></div>'
+        + '<div class="field"><label>CUIT</label><input class="input mono" placeholder="20-12345678-9" value="' + esc(cart.form.cuit) + '" onchange="ARG.form(\'cuit\', this.value)"/></div>'
+        + '<div class="field"><label>Rubro principal (para preparar tu plantilla)</label><select class="select" onchange="ARG.form(\'rubro\', this.value)">' + D.rubros.map((r) => '<option value="' + r.slug + '"' + (cart.form.rubro === r.slug ? " selected" : "") + ">" + esc(r.name) + "</option>").join("") + "</select></div>"
+        + '<div class="pay-methods"><div class="pay-method' + (cart.method === "mercadopago" ? " active" : "") + '" onclick="ARG.method(\'mercadopago\')" role="button"><span class="icon-tile" style="background:rgba(0,177,234,0.12);color:#00b1ea">' + icon("wallet", 20) + "</span><b>MercadoPago</b><span>Pagás en $ ARS con tarjeta, débito o QR</span></div>"
+        + '<div class="pay-method' + (cart.method === "cryptomus" ? " active" : "") + '" onclick="ARG.method(\'cryptomus\')" role="button"><span class="icon-tile" style="background:rgba(240,185,11,0.14);color:#f0b90b">' + icon("coins", 20) + "</span><b>Cryptomus</b><span>Pagás en USDT (≈ " + fmtUsdt(usdt) + ")</span></div></div>"
+        + (cart.error ? '<div class="form-err">' + esc(cart.error) + "</div>" : "")
+        + '<button class="btn btn-primary btn-lg" style="width:100%" onclick="ARG.createOrder()">Pagar con ' + (cart.method === "mercadopago" ? "MercadoPago" : "Cryptomus (USDT)") + "</button>"
+        + '<p class="skeleton-note" style="margin-top:10px;text-align:center">Al acreditarse el pago se genera tu clave de licencia y llega el comprobante + link de descarga por email.</p>';
+    } else if (cart.stage === "pending") {
+      body = '<div class="notice">Orden creada. En producción te redirigimos a ' + (cart.method === "mercadopago" ? "MercadoPago" : "Cryptomus") + " para pagar; el webhook de la pasarela acredita la compra automáticamente.</div>"
+        + '<button class="btn btn-success btn-lg" style="width:100%;margin-top:14px" onclick="ARG.simulatePay()">Simular acreditación de pago (webhook)</button>'
+        + (cart.error ? '<div class="form-err" style="margin-top:12px">' + esc(cart.error) + "</div>" : "");
+    } else {
+      body = '<div class="form-ok">Pago acreditado. Licencia generada y comprobante enviado a ' + esc(cart.form.email) + '.</div><div style="margin-bottom:6px;font-weight:700;font-family:var(--font-head)">Tu clave de licencia:</div>'
+        + '<div class="license-key">' + esc(cart.licenseKey) + "</div>"
+        + (cart.password ? '<div class="notice" style="margin-top:14px">Tu usuario en <b>Mi Cuenta</b> es <b>' + esc(cart.form.email) + '</b> con contraseña temporal <b class="mono">' + esc(cart.password) + "</b> (en producción se envía por email y se pide cambiarla al primer ingreso).</div>" : "")
+        + '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a href="#/mi-cuenta" class="btn btn-primary" style="flex:1" onclick="ARG.closeModal()">Ir a Mi Cuenta</a><a href="#" class="btn btn-ghost" style="flex:1" onclick="ARG.demoDownload(event)">' + icon("download", 15) + " Descargar instalador</a></div>";
+    }
+    const itemsHtml = (cart.items || []).map((c) => '<div style="font-size:14px;font-weight:600">' + esc(c.name) + "</div>").join("");
+    return '<div class="modal-overlay" onclick="if(event.target===this)ARG.closeModal()"><div class="modal" role="dialog" aria-modal="true" aria-label="Checkout">'
+      + '<div class="modal-head"><h3>' + (cart.stage === "paid" ? "¡Compra acreditada!" : "Finalizar compra") + '</h3><button class="modal-x" onclick="ARG.closeModal()" aria-label="Cerrar">✕</button></div>'
+      + '<div class="modal-body"><div class="pay-amount"><div>' + itemsHtml + '</div><div style="text-align:right"><b>' + fmtArs(total) + "</b>" + (cart.method === "cryptomus" ? '<div style="font-size:13px;color:var(--verde);font-weight:700">≈ ' + fmtUsdt(usdt) + " @ 1 USDT = " + fmtArs(rate()) + "</div>" : "") + "</div></div>" + body + "</div></div></div>";
+  }
+  function openModal() {
+    let holder = document.getElementById("modalHolder");
+    if (!holder) { holder = document.createElement("div"); holder.id = "modalHolder"; document.body.appendChild(holder); }
+    holder.innerHTML = modalHtml();
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal() {
+    const h = document.getElementById("modalHolder");
+    if (h) h.innerHTML = "";
+    document.body.style.overflow = "";
+    cart.items = null;
+    cart.stage = "form"; cart.licenseKey = ""; cart.password = ""; cart.error = "";
+  }
+
+  // ---------- FAQ ----------
+  const faqState = { q: "", cat: "todas", open: null };
+  function pageFaq() {
+    document.title = "Preguntas Frecuentes — Licencias, ARCA, PCs y Transferencias | ArgentumGo";
+    const q = faqState.q;
+    jsonld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: store.faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) });
+    const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const query = norm(q.trim());
+    const list = store.faq.filter((f) => (faqState.cat === "todas" || f.category === faqState.cat) && (!query || norm(f.question).includes(query) || norm(f.answer).includes(query)));
+    const items = list.map((f, i) => '<div class="faq-item' + (faqState.open === i ? " open" : "") + '"><button class="faq-q" onclick="ARG.faqToggle(' + i + ')" aria-expanded="' + (faqState.open === i) + '"><span><span class="faq-cat-tag">' + esc(catLabel(f.category)) + "</span>" + esc(f.question) + '</span><span class="chev">' + icon("chev", 18) + "</span></button>" + (faqState.open === i ? '<div class="faq-a">' + esc(f.answer) + "</div>" : "") + "</div>").join("");
+    const cats = '<button class="seat-btn' + (faqState.cat === "todas" ? " active" : "") + '" onclick="ARG.faqCat(\'todas\')">Todas</button>' + D.faqCats.map((c) => '<button class="seat-btn' + (faqState.cat === c.id ? " active" : "") + '" onclick="ARG.faqCat(\'' + c.id + '\')">' + esc(c.label) + "</button>").join("");
+    return '<main><div class="container page-head center"><span class="kicker">' + icon("search", 14) + ' Preguntas Frecuentes</span><h1>Respuestas rápidas, sin letra chica</h1><p>Buscá por palabra o elegí una categoría: pago único y licencias, ARCA y modo offline, requerimientos, transferencias, integraciones y soporte.</p>'
+      + '<div class="faq-search"><span>' + icon("search", 18) + '</span><input placeholder="Buscá tu pregunta: licencia, offline, rotura de PC, USDT…" value="' + esc(q) + '" oninput="ARG.faqSearch(this.value)" aria-label="Buscar en preguntas frecuentes"/><button class="btn btn-sm btn-ghost" onclick="ARG.faqSearch(\'\')">Limpiar</button></div></div>'
+      + '<section class="section" style="padding-top:0"><div class="container"><div class="faq-cat">' + cats + "</div>"
+      + (list.length === 0 ? '<div class="notice center">No encontramos esa pregunta. Escribinos por WhatsApp y un asesor te responde al toque.</div>' : items)
+      + "</div></section></main>";
+  }
+  function catLabel(id) {
+    const c = D.faqCats.find((x) => x.id === id);
+    return c ? c.label : id;
+  }
+
+  // ---------- Contacto ----------
+  function pageContacto() {
+    document.title = "Contacto y Asesoramiento — Hablar con un Asesor | ArgentumGo";
+    return '<main><div class="container page-head"><span class="kicker">' + icon("phone", 14) + ' Contacto y Asesoramiento</span><h1>Hablá con un asesor de tu rubro</h1><p>Te mostramos el sistema en vivo con datos de tu negocio, respondemos tus dudas de licencias y presupuestamos desarrollos a medida. Soporte humano real, no bots.</p></div>'
+      + '<section class="section" style="padding-top:24px"><div class="container"><div class="split" style="grid-template-columns:1.1fr 1fr"><div>'
+      + '<form class="form-card" onsubmit="return ARG.sendMsg(event)"><h3 style="margin-top:0;font-size:21px">Formulario de contacto</h3><p style="color:var(--muted);font-size:14.5px;margin-bottom:20px">Llega directo a ' + D.site.email + " y a la bandeja del Panel de Administración.</p>"
+      + '<div id="msgResult"></div>'
+      + '<div class="field"><label>Nombre / Razón Social</label><input class="input" id="mf_name" required placeholder="Tu nombre o el de tu negocio"/></div>'
+      + '<div class="field"><label>Email</label><input class="input" id="mf_email" type="email" required placeholder="tunegocio@email.com"/></div>'
+      + '<div class="field"><label>Teléfono / WhatsApp</label><input class="input" id="mf_phone" placeholder="11 2345 6789"/></div>'
+      + '<div class="field"><label>Tipo de consulta</label><select class="select" id="mf_type"><option value="contacto">Asesoramiento / Demostración del sistema</option><option value="custom-dev">Solicitar sistema personalizado a medida</option><option value="soporte">Soporte técnico</option></select></div>'
+      + '<div class="field"><label>Mensaje</label><textarea class="textarea" id="mf_body" required placeholder="Contanos tu rubro, cuántas PCs necesitás y qué querés resolver."></textarea></div>'
+      + '<button class="btn btn-primary btn-lg" style="width:100%">Enviar consulta</button></form></div>'
+      + '<div><div class="card" style="margin-bottom:18px"><span class="icon-tile verde">' + icon("whatsapp", 22) + '</span><h3>WhatsApp Comercial</h3><p>El canal más rápido: un asesor comercial te atiende de lunes a sábado.</p><a class="btn btn-success" style="margin-top:12px" href="https://wa.me/' + esc(store.settings.whatsapp_number) + '?text=' + encodeURIComponent("Hola! Quiero asesorarme sobre ArgentumGo para mi negocio.") + '" target="_blank" rel="noopener">' + icon("whatsapp", 17) + " Abrir WhatsApp</a></div>"
+      + '<div class="card" style="margin-bottom:18px"><span class="icon-tile">' + icon("mail", 22) + '</span><h3>Email de soporte</h3><p>Todas las consultas y los desarrollos a medida llegan directo a nuestro equipo.</p><a class="btn btn-ghost" style="margin-top:12px" href="mailto:' + D.site.email + '">' + D.site.email + "</a></div>"
+      + '<div class="card"><span class="icon-tile">' + icon("users", 22) + '</span><h3>Redes oficiales</h3><p>Seguinos para novedades, actualizaciones y tips de gestión.</p><div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><a class="btn btn-ghost btn-sm" href="https://instagram.com/argentumecosystem" target="_blank" rel="noopener">Instagram @argentumecosystem</a><a class="btn btn-ghost btn-sm" href="https://facebook.com/argentumecosystem" target="_blank" rel="noopener">Facebook @argentumecosystem</a></div></div>'
+      + '<div class="card" style="margin-top:18px;background:var(--bg-soft)"><div style="display:flex;gap:16px;align-items:center"><img src="' + D.site.advisorImg + '" alt="Asesor ArgentumGo con el sistema en tablet" style="width:130px;border-radius:12px;mix-blend-mode:multiply" onerror="this.style.display=\'none\'"/><div><b style="font-family:var(--font-head)">¿Querés ver el sistema con tus datos?</b><p style="font-size:14px;color:var(--muted)">Pedí una demostración en vivo por videollamada con un asesor especializado en tu rubro.</p></div></div></div>'
+      + "</div></div></div></section></main>";
+  }
+
+  // ---------- Legales ----------
+  function pageTerminos() {
+    document.title = "Términos y Condiciones de Uso | ArgentumGo";
+    return '<main><div class="container page-head"><span class="kicker">Legales</span><h1>Términos y Condiciones de Uso</h1><p>Las reglas que rigen la compra y el uso de las licencias de ArgentumGo. Texto editable desde el Panel de Administración (CMS) y guardado en el store local que simula la base Neon.</p></div><section class="section" style="padding-top:16px"><div class="container">' + legalHtml(store.settings.terminos || D.terminos, store.settings.updated_terminos) + "</div></section></main>";
+  }
+  function pagePrivacidad() {
+    document.title = "Política de Privacidad (Ley 25.326) | ArgentumGo";
+    return '<main><div class="container page-head"><span class="kicker">Legales</span><h1>Política de Privacidad</h1><p>Cómo tratamos tus datos personales conforme a la Ley 25.326 de la República Argentina. Texto editable desde el Panel de Administración (CMS).</p></div><section class="section" style="padding-top:16px"><div class="container">' + legalHtml(store.settings.privacidad || D.privacidad, store.settings.updated_privacidad) + "</div></section></main>";
+  }
+  // ---------- Mi Cuenta ----------
+  const acct = { mode: "login", form: { email: "", password: "", name: "", cuit: "" }, error: "", msg: "" };
+  function pageCuenta() {
+    document.title = "Mi Cuenta — Portal de Clientes | ArgentumGo";
+    const user = store.session ? store.users.find((u) => u.email === store.session.email) : null;
+    if (!user) {
+      return '<main><div class="container page-head"><span class="kicker">Portal de Clientes</span><h1>Mi Cuenta</h1><p>Ingresá con tu email para ver tus licencias, descargar el sistema y gestionar las PCs vinculadas.</p></div>'
+        + '<section class="section" style="padding-top:20px"><div class="container"><div class="auth-wrap"><div class="form-card">'
+        + '<div class="tabs"><button class="tab' + (acct.mode === "login" ? " active" : "") + '" onclick="ARG.acctMode(\'login\')">Iniciar sesión</button><button class="tab' + (acct.mode === "register" ? " active" : "") + '" onclick="ARG.acctMode(\'register\')">Crear cuenta</button></div>'
+        + (acct.error ? '<div class="form-err">' + esc(acct.error) + "</div>" : "")
+        + '<form onsubmit="return ARG.acctSubmit(event)">'
+        + (acct.mode === "register" ? '<div class="field"><label>Nombre / Razón Social</label><input class="input" id="af_name" required/></div><div class="field"><label>CUIT (opcional)</label><input class="input mono" id="af_cuit" placeholder="20-12345678-9"/></div>' : "")
+        + '<div class="field"><label>Email</label><input class="input" id="af_email" type="email" required value="' + esc(acct.form.email) + '"/></div>'
+        + '<div class="field"><label>Contraseña</label><input class="input" id="af_pass" type="password" required/></div>'
+        + '<button class="btn btn-primary btn-lg" style="width:100%">' + (acct.mode === "login" ? "Ingresar" : "Crear cuenta") + "</button></form>"
+        + '<p class="skeleton-note" style="margin-top:14px">Cuenta demo: cliente@ejemplo.com.ar / Cliente2026! — Cuenta admin: admin@argentumgo.com.ar / Argentum2026!</p>'
+        + "</div></div></div></section></main>";
+    }
+    const myLics = user.role === "admin" ? store.licenses : store.licenses.filter((l) => l.email === user.email);
+    const licHtml = myLics.length === 0
+      ? '<div class="notice">Todavía no tenés licencias asociadas a esta cuenta. Comprá un plan desde <a href="#/planes" style="color:var(--azul);font-weight:700">Planes y Precios</a> o contactá a un asesor.</div>'
+      : myLics.map((l) => {
+          const slots = Array.from({ length: Math.max(l.seats > 99 ? l.devices.length + 1 : l.seats, l.devices.length) }).map((_, i) => '<span class="chip ' + (i < l.devices.length ? "on" : "") + '">' + (i < l.devices.length ? "PC activa" : "Slot libre") + "</span>").join("");
+          const mods = l.modules.indexOf("*") >= 0 ? '<span class="chip on">TODOS los módulos (FULL SUITE)</span>' : l.modules.map((m) => '<span class="chip azul">' + esc(m) + "</span>").join("");
+          const devs = l.devices.map((d) => '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--border);border-radius:10px;padding:10px 14px;flex-wrap:wrap"><div><b style="font-family:var(--font-head)">' + esc(d.name) + '</b><span class="mono" style="display:block;font-size:12.5px;color:var(--muted)">' + esc(d.hwid) + " · desde " + new Date(d.boundAt).toLocaleDateString("es-AR") + '</span></div><button class="btn btn-danger btn-sm" onclick="ARG.unbind(' + l.id + "," + d.id + ')">Desvincular (PC rota)</button></div>').join("");
+          return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap"><div><div class="license-key" style="font-size:16px;padding:10px 14px">' + esc(l.key) + '</div><div style="margin-top:8px;font-size:13.5px;color:var(--muted)">Plan <b style="color:var(--text)">' + esc(l.planCode.toUpperCase()) + "</b> · Alta " + new Date(l.createdAt).toLocaleDateString("es-AR") + '</div></div><span class="status-pill ' + l.status + '">' + (l.status === "active" ? "Activa" : l.status === "suspended" ? "Suspendida" : "Revocada") + "</span></div>"
+            + '<div style="margin-top:14px;font-size:14.5px"><b>Equipos:</b> ' + l.devices.length + " de " + (l.seats > 99 ? "ilimitados" : l.seats) + ' disponibles<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">' + slots + "</div></div>"
+            + '<div style="margin-top:12px;font-size:14px"><b>Transferencias restantes:</b> ' + Math.max(0, 3 - l.transfersUsed) + ' de 3 (anuales)</div>'
+            + '<div style="margin-top:12px"><b style="font-size:14px">Módulos desbloqueados:</b><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">' + mods + "</div></div>"
+            + '<div style="margin-top:16px"><b style="font-size:14px">PCs vinculadas (HWID):</b><div style="margin-top:8px;display:grid;gap:8px">' + devs + "</div>"
+            + (l.devices.length < l.seats && l.status === "active" ? '<button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="ARG.bind(' + l.id + ')">' + icon("monitor", 14) + " Activar en esta PC</button>" : "")
+            + "</div></div>";
+        }).join("");
+    return '<main><div class="container page-head"><span class="kicker">Portal de Clientes</span><h1>Mi Cuenta</h1><p>Gestioná tus licencias, descargá el instalador y vinculá tus equipos.</p></div>'
+      + '<section class="section" style="padding-top:20px"><div class="container">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px"><div><b style="font-family:var(--font-head);font-size:19px">Hola, ' + esc(user.name) + '</b><div style="color:var(--muted);font-size:14px">' + esc(user.email) + '</div></div>'
+      + '<div style="display:flex;gap:10px">' + (user.role === "admin" ? '<a class="btn btn-ghost" href="#/admin">' + icon("settings", 15) + " Panel Admin</a>" : "")
+      + '<a class="btn btn-success" href="#" onclick="ARG.demoDownload(event)">' + icon("download", 16) + " Descargar ArgentumGo_Setup.exe</a>"
+      + '<button class="btn btn-ghost" onclick="ARG.logout()">Salir</button></div></div>'
+      + (acct.msg ? '<div class="form-ok">' + esc(acct.msg) + "</div>" : "") + (acct.error ? '<div class="form-err">' + esc(acct.error) + "</div>" : "")
+      + '<div class="grid grid-2">' + licHtml + "</div></div></section></main>";
+  }
+
+  // ---------- Admin ----------
+  const adm = { tab: "dashboard", q: "", gen: { email: "", name: "", cuit: "", planCode: "pro", seats: 3, modules: ["ventas", "stock", "caja"] }, cms: null, newFaq: { category: "pago-unico", question: "", answer: "" }, msg: "", err: "", login: { email: "admin@argentumgo.com.ar", password: "" } };
+  function pageAdmin() {
+    document.title = "Panel de Administración | ArgentumGo";
+    const user = store.session ? store.users.find((u) => u.email === store.session.email) : null;
+    const head = '<div class="container page-head"><span class="kicker">Súper Panel de Administración</span><h1>Centro de control del negocio</h1><p>Ventas, telemetría, licencias, precios, contenido y consultas. Acceso restringido al rol administrador.</p></div>';
+    if (!user || user.role !== "admin") {
+      return "<main>" + head + '<section class="section" style="padding-top:20px"><div class="container"><div class="auth-wrap"><div class="form-card"><h3 style="margin-top:0">Acceso restringido</h3><p style="color:var(--muted);font-size:14.5px;margin-bottom:18px">Ingresá con la cuenta administrador.</p>'
+        + (adm.err ? '<div class="form-err">' + esc(adm.err) + "</div>" : "")
+        + '<form onsubmit="return ARG.adminLogin(event)"><div class="field"><label>Email</label><input class="input" id="ad_email" value="' + esc(adm.login.email) + '"/></div><div class="field"><label>Contraseña</label><input class="input" id="ad_pass" type="password" placeholder="Argentum2026!"/></div><button class="btn btn-primary btn-lg" style="width:100%">Ingresar al Panel</button></form></div></div></div></section></main>';
+    }
+    const tabs = [
+      ["dashboard", "chart", "Dashboard"], ["licencias", "lock", "Licencias"], ["precios", "coins", "Precios"],
+      ["cms", "settings", "CMS y Legales"], ["faq", "search", "FAQ"], ["consultas", "mail", "Consultas" + (store.messages.filter((m) => !m.read).length ? " (" + store.messages.filter((m) => !m.read).length + ")" : "")],
+    ].map((t) => '<button class="tab' + (adm.tab === t[0] ? " active" : "") + '" onclick="ARG.admTab(\'' + t[0] + '\')">' + icon(t[1], 14) + " " + t[2] + "</button>").join("");
+
+    let body = "";
+    if (adm.tab === "dashboard") body = dashHtml();
+    else if (adm.tab === "licencias") body = licenciasHtml();
+    else if (adm.tab === "precios") body = preciosHtml();
+    else if (adm.tab === "cms") body = cmsHtml();
+    else if (adm.tab === "faq") body = faqHtml();
+    else body = consultasHtml();
+
+    return "<main>" + head + '<section class="section" style="padding-top:20px"><div class="container"><div class="tabs">' + tabs + "</div>"
+      + (adm.msg ? '<div class="form-ok">' + esc(adm.msg) + "</div>" : "") + (adm.err ? '<div class="form-err">' + esc(adm.err) + "</div>" : "")
+      + body + "</div></section></main>";
+  }
+  function dashHtml() {
+    const paid = store.orders.filter((o) => o.status === "paid");
+    const ars = paid.filter((o) => o.method === "mercadopago").reduce((a, o) => a + o.amountArs, 0);
+    const usdtArs = paid.filter((o) => o.method === "cryptomus").reduce((a, o) => a + o.amountArs, 0);
+    const usdt = usdtArs / rate();
+    const devices = store.licenses.reduce((a, l) => a + l.devices.length, 0);
+    const rubroCount = {};
+    paid.forEach((o) => { if (o.rubro) rubroCount[o.rubro] = (rubroCount[o.rubro] || 0) + 1; });
+    store.demoLeads.forEach((l) => { if (l.rubro) rubroCount[l.rubro] = (rubroCount[l.rubro] || 0) + 1; });
+    const rubros = Object.keys(rubroCount).map((k) => ({ k: k, v: rubroCount[k] })).sort((a, b) => b.v - a.v).slice(0, 8);
+    const max = Math.max.apply(null, rubros.map((r) => r.v).concat([1]));
+    const bars = rubros.map((r) => {
+      const label = (D.rubros.find((x) => x.slug === r.k) || {}).name || r.k;
+      return '<div class="bar"><b>' + r.v + '</b><i style="height:' + Math.round((r.v / max) * 100) + '%"></i><span>' + esc(label.length > 22 ? label.slice(0, 20) + "…" : label) + "</span></div>";
+    }).join("");
+    const ordersHtml = paid.slice(0, 10).map((o) => "<tr><td>" + new Date(o.createdAt).toLocaleDateString("es-AR") + "</td><td>" + esc(o.name) + "</td><td>" + esc(o.email) + '</td><td class="mono">' + fmtArs(o.amountArs) + "</td><td>" + (o.method === "cryptomus" ? "Cryptomus USDT" : "MercadoPago") + "</td><td>" + esc(o.rubro) + '</td><td class="mono">' + esc(o.licenseKey) + "</td></tr>").join("");
+    const mailsHtml = store.mails.slice(0, 15).map((m) => '<div style="border:1px solid var(--border);border-radius:10px;padding:12px 16px"><b style="font-family:var(--font-head);font-size:14px">' + esc(m.subject) + '</b><div style="font-size:12.5px;color:var(--muted)">Para ' + esc(m.to) + " · " + new Date(m.createdAt).toLocaleString("es-AR") + '</div><pre style="white-space:pre-wrap;font-size:12.5px;margin-top:8px;font-family:var(--font-body)">' + esc(m.body) + "</pre></div>").join("");
+    return '<div class="dash-grid">'
+      + '<div class="stat-card"><span>Ingresos ARS (MercadoPago)</span><b>' + fmtArs(ars) + "</b></div>"
+      + '<div class="stat-card"><span>Ingresos USDT (Cryptomus)</span><b>' + fmtUsdt(usdt) + "</b><small style=\"color:var(--muted)\">≈ " + fmtArs(usdtArs) + " a cotización " + fmtArs(rate()) + "</small></div>"
+      + '<div class="stat-card"><span>Licencias vendidas</span><b>' + store.licenses.length + "</b></div>"
+      + '<div class="stat-card"><span>PCs activas</span><b>' + devices + "</b></div>"
+      + '<div class="stat-card"><span>Demos 48 hs descargadas</span><b>' + store.demoLeads.length + "</b></div>"
+      + '<div class="stat-card"><span>Órdenes pendientes</span><b>' + store.orders.filter((o) => o.status === "pending").length + "</b></div>"
+      + '<div class="stat-card"><span>Consultas sin leer</span><b>' + store.messages.filter((m) => !m.read).length + "</b></div>"
+      + '<div class="stat-card"><span>Emails enviados</span><b>' + store.mails.length + "</b></div></div>"
+      + '<div class="card"><h3 style="margin-top:0">Rubros más elegidos por los clientes</h3><div class="bar-chart">' + (bars || '<p style="color:var(--muted)">Sin datos todavía.</p>') + "</div></div>"
+      + '<div class="card" style="margin-top:20px"><h3 style="margin-top:0">Últimas ventas</h3><div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Fecha</th><th>Cliente</th><th>Email</th><th>Importe</th><th>Medio</th><th>Rubro</th><th>Licencia</th></tr></thead><tbody>' + (ordersHtml || '<tr><td colspan="7">Sin ventas registradas.</td></tr>') + "</tbody></table></div></div>"
+      + '<div class="card" style="margin-top:20px"><h3 style="margin-top:0">Comprobantes y emails automáticos enviados</h3><div style="display:grid;gap:10px">' + (mailsHtml || '<p style="color:var(--muted)">No hay emails registrados todavía.</p>') + "</div></div>";
+  }
+  function licenciasHtml() {
+    const q = adm.q.toLowerCase();
+    const list = q ? store.licenses.filter((l) => (l.key + l.email + l.holderCuit + l.holderName).toLowerCase().indexOf(q) >= 0) : store.licenses;
+    const rows = list.map((l) => '<tr><td class="mono" style="font-weight:700">' + esc(l.key) + "</td><td>" + esc(l.holderName) + '</td><td style="font-size:13px">' + esc(l.email) + '<br/><span class="mono" style="color:var(--muted)">' + esc(l.holderCuit) + "</span></td><td>" + esc(l.planCode.toUpperCase()) + '</td><td class="mono">' + l.devices.length + "/" + l.seats + '</td><td class="mono">' + l.transfersUsed + '/3</td><td><span class="status-pill ' + l.status + '">' + (l.status === "active" ? "Activa" : l.status === "suspended" ? "Suspendida" : "Revocada") + "</span></td><td><div style=\"display:flex;gap:6px;flex-wrap:wrap\">"
+      + (l.status === "active" ? '<button class="btn btn-sm btn-ghost" onclick="ARG.licAction(' + l.id + ',\'suspend\')">Suspender</button>' : '<button class="btn btn-sm btn-success" onclick="ARG.licAction(' + l.id + ',\'activate\')">Activar</button>')
+      + '<button class="btn btn-sm btn-danger" onclick="ARG.licAction(' + l.id + ',\'revoke\')">Revocar</button>'
+      + '<button class="btn btn-sm btn-ghost" onclick="ARG.licAction(' + l.id + ',\'reset\')">' + icon("refresh", 13) + " Reset transf.</button></div></td></tr>").join("");
+    const modChips = ["ventas:Ventas/ARCA", "stock:Stock", "caja:Tesorería/Caja", "compras:Compras", "cashflow:Cash Flow", "contabilidad:Contabilidad", "activofijo:Activo Fijo", "sueldos:Sueldos/RRHH", "impuestos:Impuestos IVA/IIBB", "repartos:Repartos", "mobile:Mobile", "ecommerce:E-commerce", "whatsapp:WhatsApp API", "ia:Asistente IA"].map((m) => {
+      const parts = m.split(":");
+      return '<button class="chip ' + (adm.gen.modules.indexOf(parts[0]) >= 0 ? "on" : "") + '" style="cursor:pointer" onclick="ARG.toggleGenMod(\'' + parts[0] + '\')">' + parts[1] + "</button>";
+    }).join("");
+    return '<div class="card" style="margin-bottom:20px"><h3 style="margin-top:0">Generador manual de licencias (personalizadas o bonificadas)</h3>'
+      + '<div class="grid grid-2" style="gap:14px">'
+      + '<div class="field"><label>Email del titular</label><input class="input" value="' + esc(adm.gen.email) + '" oninput="ARG.gen(\'email\',this.value)"/></div>'
+      + '<div class="field"><label>Nombre / Razón Social</label><input class="input" value="' + esc(adm.gen.name) + '" oninput="ARG.gen(\'name\',this.value)"/></div>'
+      + '<div class="field"><label>CUIT</label><input class="input mono" value="' + esc(adm.gen.cuit) + '" oninput="ARG.gen(\'cuit\',this.value)"/></div>'
+      + '<div class="field"><label>Plan</label><select class="select" onchange="ARG.gen(\'planCode\',this.value)">' + ["start", "pro", "multi", "full"].map((p) => '<option value="' + p + '"' + (adm.gen.planCode === p ? " selected" : "") + ">" + p.toUpperCase() + "</option>").join("") + "</select></div>"
+      + '<div class="field"><label>Cantidad de PCs</label><input class="input" type="number" min="1" value="' + adm.gen.seats + '" oninput="ARG.gen(\'seats\',this.value)"/></div></div>'
+      + '<label style="font-weight:700;font-size:13.5px;font-family:var(--font-head)">Módulos activos incluidos:</label><div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px">' + modChips + '</div>'
+      + '<button class="btn btn-primary" onclick="ARG.createLicense()">' + icon("lock", 15) + " Generar licencia en 1 clic</button></div>"
+      + '<div class="card"><div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center"><h3 style="margin-top:0;margin-bottom:0">Todas las licencias (' + list.length + ')</h3><input class="input" style="max-width:320px;margin-left:auto" placeholder="Buscar por clave, email, CUIT o nombre…" value="' + esc(adm.q) + '" oninput="ARG.admSearch(this.value)"/></div>'
+      + '<div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Clave</th><th>Titular</th><th>Email / CUIT</th><th>Plan</th><th>PCs</th><th>Transf.</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>' + rows + "</tbody></table></div></div>";
+  }
+  function preciosHtml() {
+    const planRows = store.plans.map((p, i) => '<div class="field"><label>' + esc(p.name) + '</label><input class="input mono" type="number" value="' + p.priceArs + '" oninput="ARG.price(\'plan\',' + i + ",this.value)\"/></div>").join("");
+    const modRows = store.modules.map((m, i) => '<div class="field"><label>' + esc(m.name) + '</label><input class="input mono" type="number" value="' + m.priceArs + '" oninput="ARG.price(\'module\',' + i + ",this.value)\"/></div>").join("");
+    return '<div class="card"><h3 style="margin-top:0">Editor de precios en tiempo real (impacta web + app de escritorio)</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">' + planRows + "</div>"
+      + '<h3 style="margin-top:20px">Módulos individuales</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">' + modRows + "</div>"
+      + '<button class="btn btn-primary btn-lg" onclick="ARG.savePrices()">Guardar precios</button></div>';
+  }
+  function cmsHtml() {
+    const s = store.settings;
+    if (!adm.cms) adm.cms = { terminos: s.terminos || "", privacidad: s.privacidad || "", updated_terminos: s.updated_terminos || "", updated_privacidad: s.updated_privacidad || "", download_url: s.download_url, whatsapp_number: s.whatsapp_number, usdt_rate: String(rate()) };
+    const c = adm.cms;
+    return '<div class="card"><h3 style="margin-top:0">Editor de contenido (Markdown/HTML simple) y configuración</h3>'
+      + '<div class="field"><label>Términos y Condiciones (se publica en /terminos — vacío = texto por defecto)</label><textarea class="textarea" style="min-height:220px" oninput="ARG.cms(\'terminos\',this.value)">' + esc(c.terminos) + "</textarea></div>"
+      + '<div class="field"><label>Fecha de actualización de Términos</label><input class="input" value="' + esc(c.updated_terminos) + '" oninput="ARG.cms(\'updated_terminos\',this.value)"/></div>'
+      + '<div class="field"><label>Política de Privacidad (se publica en /privacidad — vacío = texto por defecto)</label><textarea class="textarea" style="min-height:220px" oninput="ARG.cms(\'privacidad\',this.value)">' + esc(c.privacidad) + "</textarea></div>"
+      + '<div class="field"><label>Fecha de actualización de Privacidad</label><input class="input" value="' + esc(c.updated_privacidad) + '" oninput="ARG.cms(\'updated_privacidad\',this.value)"/></div>'
+      + '<div class="grid grid-2" style="gap:14px">'
+      + '<div class="field"><label>Link de descarga del instalador ArgentumGo_Setup.exe</label><input class="input mono" value="' + esc(c.download_url) + '" oninput="ARG.cms(\'download_url\',this.value)"/></div>'
+      + '<div class="field"><label>Número de WhatsApp comercial (formato 549…)</label><input class="input mono" value="' + esc(c.whatsapp_number) + '" oninput="ARG.cms(\'whatsapp_number\',this.value)"/></div>'
+      + '<div class="field"><label>Cotización ARS por 1 USDT</label><input class="input mono" type="number" value="' + esc(c.usdt_rate) + '" oninput="ARG.cms(\'usdt_rate\',this.value)"/></div></div>'
+      + '<button class="btn btn-primary btn-lg" onclick="ARG.saveCms()">Guardar contenido</button></div>';
+  }
+  function faqHtml() {
+    const list = store.faq.map((f) => '<div style="display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:10px;padding:12px 16px"><div style="flex:1"><b style="font-family:var(--font-head);font-size:14.5px">' + esc(f.question) + '</b><div style="font-size:13px;color:var(--muted);margin-top:4px">' + esc(f.answer) + '</div><span class="chip azul" style="margin-top:8px">' + esc(catLabel(f.category)) + '</span></div><button class="btn btn-sm btn-danger" onclick="ARG.faqDelete(' + f.id + ')">Borrar</button></div>').join("");
+    return '<div><div class="card" style="margin-bottom:20px"><h3 style="margin-top:0">Nueva pregunta</h3>'
+      + '<div class="field"><label>Categoría</label><select class="select" onchange="ARG.newFaq(\'category\',this.value)">' + D.faqCats.map((c) => '<option value="' + c.id + '"' + (adm.newFaq.category === c.id ? " selected" : "") + ">" + esc(c.label) + "</option>").join("") + "</select></div>"
+      + '<div class="field"><label>Pregunta</label><input class="input" value="' + esc(adm.newFaq.question) + '" oninput="ARG.newFaq(\'question\',this.value)"/></div>'
+      + '<div class="field"><label>Respuesta</label><textarea class="textarea" oninput="ARG.newFaq(\'answer\',this.value)">' + esc(adm.newFaq.answer) + "</textarea></div>"
+      + '<button class="btn btn-primary" onclick="ARG.faqCreate()">Agregar pregunta</button></div>'
+      + '<div class="card"><h3 style="margin-top:0">Preguntas actuales (' + store.faq.length + ')</h3><div style="display:grid;gap:10px">' + list + "</div></div></div>";
+  }
+  function consultasHtml() {
+    const list = store.messages.map((m) => '<div style="border:1px solid var(--border);border-radius:10px;padding:14px 16px;opacity:' + (m.read ? 0.75 : 1) + '"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><b style="font-family:var(--font-head)">' + esc(m.name) + '</b><span style="color:var(--muted);font-size:13.5px"> · ' + esc(m.email) + (m.phone ? " · " + esc(m.phone) : "") + '</span></div><div style="display:flex;gap:8px;align-items:center"><span class="chip ' + (m.type === "custom-dev" ? "on" : "azul") + '">' + (m.type === "custom-dev" ? "DESARROLLO A MEDIDA" : m.type === "soporte" ? "SOPORTE" : "CONTACTO") + '</span><button class="btn btn-sm btn-ghost" onclick="ARG.msgRead(' + m.id + ')">' + (m.read ? "Marcar no leída" : "Marcar leída") + "</button></div></div>"
+      + '<p style="font-size:14.5px;margin-top:8px;white-space:pre-wrap">' + esc(m.body) + '</p><div style="font-size:12px;color:var(--muted)">' + new Date(m.createdAt).toLocaleString("es-AR") + "</div></div>").join("");
+    return '<div class="card"><h3 style="margin-top:0">Bandeja de consultas y solicitudes a medida (' + store.messages.length + ')</h3><div style="display:grid;gap:10px">' + (list || '<p style="color:var(--muted)">No hay consultas todavía.</p>') + "</div></div>";
+  }
+
+  // ---------- Router ----------
+  function render() {
+    const hash = location.hash || "#/";
+    const app = document.getElementById("app");
+    let html = "";
+    const mRubro = hash.match(/^#\/rubros\/([\w-]+)/);
+    const mFaqQ = hash.match(/^#\/faq\?q=([^&]+)/);
+    if (mFaqQ) { faqState.q = decodeURIComponent(mFaqQ[1]); hashFaq = true; }
+    if (hash === "#/" ) html = pageHome();
+    else if (hash === "#/rubros") html = pageRubros();
+    else if (mRubro) html = pageRubro(mRubro[1]);
+    else if (hash === "#/planes") html = pagePlanes();
+    else if (hash.indexOf("#/faq") === 0) html = pageFaq();
+    else if (hash === "#/contacto") html = pageContacto();
+    else if (hash === "#/terminos") html = pageTerminos();
+    else if (hash === "#/privacidad") html = pagePrivacidad();
+    else if (hash === "#/mi-cuenta") html = pageCuenta();
+    else if (hash === "#/admin") html = pageAdmin();
+    else html = pageHome();
+    const modal = cart.items ? modalHtml() : "";
+    app.innerHTML = nav() + html + footer() + '<div id="modalHolder">' + modal + "</div>";
+    window.scrollTo(0, 0);
+  }
+  let hashFaq = false;
+  function rerender() { render(); }
+
+  // ---------- Handlers públicos ----------
+  const H = {
+    filterSeats(btn, f) {
+      document.querySelectorAll(".seat-toggle .seat-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll("#plansGrid .plan-card").forEach((card) => {
+        const code = card.querySelector("button").getAttribute("onclick");
+        let show = true;
+        if (f === "1") show = code.indexOf("'start'") >= 0;
+        else if (f === "3") show = code.indexOf("'pro'") >= 0;
+        else if (f === "multi") show = code.indexOf("'multi'") >= 0 && code.indexOf("'multi',") < 0;
+        else if (f === "unlim") show = code.indexOf("'full'") >= 0;
+        card.style.display = show ? "" : "none";
+      });
+    },
+    buy: buy,
+    method(m) { cart.method = m; openModal(); },
+    form(k, v) { cart.form[k] = v; },
+    createOrder() {
+      if (!cart.form.email || !cart.form.name) { cart.error = "Completá el email y el nombre o razón social para continuar."; openModal(); return; }
+      const total = cart.items.reduce((a, c) => a + c.priceArs, 0);
+      store.orders.push({ id: "o" + uid(), email: cart.form.email.toLowerCase().trim(), name: cart.form.name, cuit: cart.form.cuit, items: cart.items, amountArs: total, method: cart.method, status: "pending", licenseKey: "", rubro: cart.form.rubro, createdAt: nowISO() });
+      save();
+      cart.stage = "pending"; cart.error = "";
+      openModal();
+    },
+    simulatePay() {
+      const email = cart.form.email.toLowerCase().trim();
+      const order = store.orders.filter((o) => o.email === email && o.status === "pending").pop();
+      if (!order) { cart.error = "No hay órdenes pendientes para ese email."; openModal(); return; }
+      const planItem = order.items.find((i) => i.type === "plan");
+      const plan = planItem ? store.plans.find((p) => p.code === planItem.code) : null;
+      let user = store.users.find((u) => u.email === order.email);
+      let pass = "";
+      if (!user) { pass = genPass(); user = { id: uid(), email: order.email, password: pass, name: order.name, cuit: order.cuit, role: "client" }; store.users.push(user); }
+      const key = genKey();
+      store.licenses.push({ id: uid(), key: key, planCode: order.items[0].code, seats: plan ? Math.max(plan.pcs, 1) : 1, seatsUsed: 0, transfersUsed: 0, modules: plan ? JSON.parse(JSON.stringify(plan.modules)) : [], holderName: order.name, holderCuit: order.cuit, email: order.email, status: "active", userId: user.id, createdAt: nowISO(), devices: [] });
+      order.status = "paid"; order.licenseKey = key;
+      store.mails.unshift({ id: uid(), to: order.email, subject: "ArgentumGo — Comprobante y Licencia " + key, body: "Hola " + order.name + "!\n\nTu pago de " + fmtArs(order.amountArs) + " fue acreditado.\n\nClave de licencia: " + key + "\nLink de descarga: " + store.settings.download_url + "\n\nGracias por elegir ArgentumGo.", createdAt: nowISO() });
+      save();
+      cart.licenseKey = key; cart.password = pass; cart.stage = "paid";
+      openModal();
+    },
+    closeModal: closeModal,
+    demoDownload(e) {
+      if (e) e.preventDefault();
+      store.demoLeads.push({ id: uid(), email: store.session ? store.session.email : "", rubro: cart.form.rubro || "", createdAt: nowISO() });
+      save();
+      window.location.href = store.settings.download_url;
+      if (!window.confirm("Descargando demo 48 hs desde:\n" + store.settings.download_url + "\n\n(si el link no está disponible aún, configuralo en el Panel Admin > CMS y Legales)")) {}
+    },
+    faqToggle(i) { faqState.open = faqState.open === i ? null : i; rerenderKeepFaq(); },
+    faqCat(c) { faqState.cat = c; faqState.open = null; rerender(); },
+    faqSearch(v) {
+      faqState.q = v; faqState.open = null;
+      const input = document.querySelector(".faq-search input");
+      const list = store.faq.filter((f) => (faqState.cat === "todas" || f.category === faqState.cat) && (!v || norm(f.question).includes(norm(v)) || norm(f.answer).includes(norm(v))));
+      const section = document.querySelector(".section .container");
+      if (section) {
+        section.innerHTML = '<div class="faq-cat">' + faqCatsHtml() + "</div>" + (list.length === 0 ? '<div class="notice center">No encontramos esa pregunta. Escribinos por WhatsApp y un asesor te responde al toque.</div>' : faqListHtml(list));
+      }
+      if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+    },
+    sendMsg(e) {
+      e.preventDefault();
+      const g = (id) => document.getElementById(id).value;
+      store.messages.unshift({ id: uid(), name: g("mf_name"), email: g("mf_email"), phone: g("mf_phone"), type: g("mf_type"), body: g("mf_body"), read: false, createdAt: nowISO() });
+      store.mails.unshift({ id: uid(), to: D.site.email, subject: "[" + (g("mf_type") === "custom-dev" ? "DESARROLLO A MEDIDA" : g("mf_type") === "soporte" ? "SOPORTE" : "CONTACTO") + "] " + g("mf_name"), body: "De: " + g("mf_name") + " <" + g("mf_email") + ">\n\n" + g("mf_body"), createdAt: nowISO() });
+      save();
+      document.getElementById("msgResult").innerHTML = '<div class="form-ok">' + icon("check", 15) + " ¡Gracias! Tu consulta fue recibida. Un asesor te va a responder a la brevedad (visible en el Panel Admin > Consultas).</div>";
+      e.target.reset();
+      return false;
+    },
+    acctMode(m) { acct.mode = m; acct.error = ""; rerender(); },
+    acctSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("af_email").value.toLowerCase().trim();
+      const pass = document.getElementById("af_pass").value;
+      if (acct.mode === "login") {
+        const u = store.users.find((x) => x.email === email && x.password === pass);
+        if (!u) { acct.error = "Email o contraseña incorrectos"; rerender(); return false; }
+        store.session = { email: u.email, role: u.role };
+      } else {
+        if (pass.length < 8) { acct.error = "La contraseña debe tener al menos 8 caracteres"; rerender(); return false; }
+        if (store.users.find((x) => x.email === email)) { acct.error = "Ya existe una cuenta con ese email. Iniciá sesión."; rerender(); return false; }
+        const u = { id: uid(), email: email, password: pass, name: document.getElementById("af_name").value, cuit: document.getElementById("af_cuit").value, role: "client" };
+        store.users.push(u);
+        store.session = { email: u.email, role: u.role };
+        // adjuntar licencias que existen con ese email
+        store.licenses.forEach((l) => { if (l.email === email && !l.userId) { l.userId = u.id; } });
+      }
+      acct.error = ""; acct.msg = "";
+      save(); rerender();
+      return false;
+    },
+    logout() { store.session = null; save(); rerender(); },
+    unbind(licId, devId) {
+      const l = store.licenses.find((x) => x.id === licId);
+      if (l.transfersUsed >= 3) { acct.error = "Límite de 3 transferencias por año alcanzado. Contactá soporte para resetearlas."; rerender(); return; }
+      const d = l.devices.find((x) => x.id === devId);
+      l.devices = l.devices.filter((x) => x.id !== devId);
+      l.seatsUsed = Math.max(0, l.seatsUsed - 1);
+      l.transfersUsed += 1;
+      acct.msg = "Equipo desvinculado" + (d ? " (" + d.name + ")" : "") + ". Ya podés instalar en la nueva PC (se descontó 1 transferencia anual).";
+      acct.error = "";
+      save(); rerender();
+    },
+    bind(licId) {
+      const l = store.licenses.find((x) => x.id === licId);
+      if (l.devices.length >= l.seats) { acct.error = "Licencia completa."; rerender(); return; }
+      l.devices.push({ id: uid(), hwid: "HW-" + Math.random().toString(36).slice(2, 12).toUpperCase(), name: "PC-NUEVA", boundAt: nowISO() });
+      l.seatsUsed += 1;
+      acct.msg = "Equipo vinculado (HWID generado por el instalador).";
+      acct.error = "";
+      save(); rerender();
+    },
+    adminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("ad_email").value.toLowerCase().trim();
+      const pass = document.getElementById("ad_pass").value;
+      const u = store.users.find((x) => x.email === email && x.password === pass);
+      if (!u) { adm.err = "Email o contraseña incorrectos"; rerender(); return false; }
+      if (u.role !== "admin") { adm.err = "Esta cuenta no tiene rol de administrador"; rerender(); return false; }
+      store.session = { email: u.email, role: u.role };
+      adm.err = ""; adm.msg = ""; adm.tab = "dashboard";
+      save(); rerender();
+      return false;
+    },
+    admTab(t) { adm.tab = t; adm.msg = ""; adm.err = ""; rerender(); },
+    admSearch(v) { adm.q = v; const body = document.querySelector(".section .container"); if (body && adm.tab === "licencias") { body.innerHTML = '<div class="tabs"></div>' + licenciasHtml(); } },
+    gen(k, v) { adm.gen[k] = k === "seats" ? Number(v) || 1 : v; },
+    toggleGenMod(c) {
+      const i = adm.gen.modules.indexOf(c);
+      if (i >= 0) adm.gen.modules.splice(i, 1); else adm.gen.modules.push(c);
+      rerenderKeepAdmin();
+    },
+    createLicense() {
+      if (!adm.gen.email || !adm.gen.name) { adm.err = "Completá email y nombre del titular"; rerender(); return; }
+      let u = store.users.find((x) => x.email === adm.gen.email.toLowerCase().trim());
+      if (!u) { u = { id: uid(), email: adm.gen.email.toLowerCase().trim(), password: genPass(), name: adm.gen.name, cuit: adm.gen.cuit, role: "client" }; store.users.push(u); }
+      const key = genKey();
+      store.licenses.unshift({ id: uid(), key: key, planCode: adm.gen.planCode, seats: Number(adm.gen.seats) || 1, seatsUsed: 0, transfersUsed: 0, modules: JSON.parse(JSON.stringify(adm.gen.modules)), holderName: adm.gen.name, holderCuit: adm.gen.cuit, email: adm.gen.email.toLowerCase().trim(), status: "active", userId: u.id, createdAt: nowISO(), devices: [] });
+      store.mails.unshift({ id: uid(), to: adm.gen.email, subject: "ArgentumGo — Licencia " + key + " generada", body: "Se generó manualmente una licencia " + key + " (plan " + adm.gen.planCode.toUpperCase() + ", " + adm.gen.seats + " PCs).", createdAt: nowISO() });
+      save();
+      adm.msg = "Licencia " + key + " generada y email de notificación encolado."; adm.err = "";
+      rerender();
+    },
+    licAction(id, action) {
+      const l = store.licenses.find((x) => x.id === id);
+      if (!l) return;
+      if (action === "reset") l.transfersUsed = 0;
+      else if (action === "suspend") l.status = "suspended";
+      else if (action === "revoke") l.status = "revoked";
+      else if (action === "activate") l.status = "active";
+      save(); rerender();
+    },
+    price(kind, idx, v) {
+      if (kind === "plan") store.plans[idx].priceArs = Number(v) || 0;
+      else store.modules[idx].priceArs = Number(v) || 0;
+    },
+    savePrices() {
+      save();
+      adm.msg = "Precios actualizados en tiempo real (web + app de escritorio).";
+      rerender();
+    },
+    cms(k, v) { adm.cms[k] = v; },
+    saveCms() {
+      Object.assign(store.settings, adm.cms);
+      save();
+      adm.msg = "Contenido y configuración guardados (Términos, Privacidad, link de descarga, WhatsApp y cotización USDT).";
+      rerender();
+    },
+    newFaq(k, v) { adm.newFaq[k] = v; },
+    faqCreate() {
+      if (!adm.newFaq.question || !adm.newFaq.answer) { adm.err = "Completá pregunta y respuesta"; rerender(); return; }
+      store.faq.push({ id: uid(), category: adm.newFaq.category, question: adm.newFaq.question, answer: adm.newFaq.answer });
+      adm.newFaq = { category: "pago-unico", question: "", answer: "" };
+      save(); adm.msg = ""; rerender();
+    },
+    faqDelete(id) { store.faq = store.faq.filter((f) => f.id !== id); save(); rerender(); },
+    msgRead(id) {
+      const m = store.messages.find((x) => x.id === id);
+      if (m) m.read = !m.read;
+      save(); rerender();
+    },
+  };
+  function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function faqCatsHtml() {
+    return '<button class="seat-btn' + (faqState.cat === "todas" ? " active" : "") + '" onclick="ARG.faqCat(\'todas\')">Todas</button>' + D.faqCats.map((c) => '<button class="seat-btn' + (faqState.cat === c.id ? " active" : "") + '" onclick="ARG.faqCat(\'' + c.id + '\')">' + esc(c.label) + "</button>").join("");
+  }
+  function faqListHtml(list) {
+    return list.map((f, i) => '<div class="faq-item"><button class="faq-q" onclick="ARG.faqToggle(' + i + ')"><span><span class="faq-cat-tag">' + esc(catLabel(f.category)) + "</span>" + esc(f.question) + '</span><span class="chev">' + icon("chev", 18) + "</span></button></div>").join("");
+  }
+  function rerenderKeepFaq() {
+    const section = document.querySelector("main .section .container");
+    const norm2 = norm;
+    const query = norm2(faqState.q.trim());
+    const list = store.faq.filter((f) => (faqState.cat === "todas" || f.category === faqState.cat) && (!query || norm2(f.question).includes(query) || norm2(f.answer).includes(query)));
+    if (section) section.innerHTML = '<div class="faq-cat">' + faqCatsHtml() + "</div>" + (list.length === 0 ? '<div class="notice center">No encontramos esa pregunta.</div>' : list.map((f, i) => '<div class="faq-item' + (faqState.open === i ? " open" : "") + '"><button class="faq-q" onclick="ARG.faqToggle(' + i + ')" aria-expanded="' + (faqState.open === i) + '"><span><span class="faq-cat-tag">' + esc(catLabel(f.category)) + "</span>" + esc(f.question) + '</span><span class="chev">' + icon("chev", 18) + "</span></button>" + (faqState.open === i ? '<div class="faq-a">' + esc(f.answer) + "</div>" : "") + "</div>").join(""));
+  }
+  function rerenderKeepAdmin() {
+    const section = document.querySelector("main .section .container");
+    if (section) { section.innerHTML = '<div class="tabs">' + adminTabsHtml() + "</div>" + (adm.tab === "licencias" ? licenciasHtml() : ""); }
+  }
+  function adminTabsHtml() {
+    return [["dashboard", "chart", "Dashboard"], ["licencias", "lock", "Licencias"], ["precios", "coins", "Precios"], ["cms", "settings", "CMS y Legales"], ["faq", "search", "FAQ"], ["consultas", "mail", "Consultas"]].map((t) => '<button class="tab' + (adm.tab === t[0] ? " active" : "") + '" onclick="ARG.admTab(\'' + t[0] + '\')">' + icon(t[1], 14) + " " + t[2] + "</button>").join("");
+  }
+  Object.assign(window.ARG, H);
+
+  // ---------- Boot ----------
+  window.addEventListener("hashchange", render);
+  render();
+})();
+
+
+</script>
+</body>
+</html>
